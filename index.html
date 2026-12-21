@@ -120,6 +120,44 @@ textarea{min-height:110px;resize:vertical}
 
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+/* hover va bosish effektlari */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease,color .3s ease,background-color .3s ease}
+.btn.pri{box-shadow:0 6px 18px rgba(217,174,82,.18)}
+.btn.pri::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,250,230,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(217,174,82,.38),0 0 0 1px rgba(243,213,138,.5)}
+.btn.pri:hover::before{transform:translateX(120%)}
+.btn.sec:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold2);background:rgba(217,174,82,.07);box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 18px rgba(217,174,82,.15)}
+.btn:active{transform:translateY(0) scale(.96);box-shadow:0 3px 10px rgba(217,174,82,.25);transition-duration:.08s}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:radial-gradient(circle,rgba(255,248,225,.7) 0,rgba(243,213,138,.35) 40%,transparent 70%);animation:rip .6s ease-out forwards;z-index:0}
+.btn.sec .ripple{background:radial-gradient(circle,rgba(243,213,138,.45) 0,rgba(217,174,82,.18) 45%,transparent 70%)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+nav .links a{position:relative;padding:6px 0;transition:color .25s ease,text-shadow .25s ease}
+nav .links a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 8px rgba(243,213,138,.6);transition:left .3s ease,right .3s ease}
+nav .links a:hover,nav .links a.on{color:var(--gold2);text-shadow:0 0 14px rgba(243,213,138,.35)}
+nav .links a:hover::after,nav .links a.on::after{left:0;right:0}
+nav .links a:active{transform:translateY(1px)}
+.brand img{transition:transform .4s ease,filter .4s ease}
+.brand:hover img{transform:rotate(-6deg) scale(1.06);filter:drop-shadow(0 0 8px rgba(243,213,138,.5))}
+.card,.step,.why>div{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease}
+.card:hover,.step:hover{transform:translateY(-6px);border-color:rgba(217,174,82,.55);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(217,174,82,.25),0 0 30px rgba(217,174,82,.1)}
+.card svg{transition:transform .4s ease,filter .4s ease}
+.card:hover svg{transform:scale(1.08);filter:drop-shadow(0 0 10px rgba(243,213,138,.45))}
+.why>div:hover{transform:translateX(4px)}
+.why b{transition:background .3s ease,box-shadow .3s ease}
+.why>div:hover b{background:rgba(217,174,82,.25);box-shadow:0 0 18px rgba(217,174,82,.35)}
+.plaque{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease}
+.plaque:hover{transform:translateY(-4px);box-shadow:0 36px 80px rgba(0,0,0,.6),0 0 40px rgba(217,174,82,.18),inset 0 0 0 1px rgba(243,213,138,.25)}
+summary{transition:color .25s ease,padding-left .25s ease}
+summary:hover{color:var(--gold2);padding-left:6px}
+summary::after{transition:transform .3s ease}
+details[open] summary::after{transform:rotate(180deg)}
+input,select,textarea{transition:border-color .25s ease,box-shadow .25s ease}
+input:hover,select:hover,textarea:hover{border-color:rgba(217,174,82,.5)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,174,82,.18),0 0 18px rgba(217,174,82,.12)}
+.cinfo div{transition:background .3s ease,transform .3s ease,border-color .3s ease}
+.cinfo div:hover{background:rgba(217,174,82,.08);transform:translateX(4px);border-left-color:var(--gold2)}
+@media(hover:none){.card:hover,.step:hover,.plaque:hover,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -278,6 +316,18 @@ document.getElementById('copy').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(txt.textContent);cm.textContent='Nusxa olindi.'}
  catch(x){cm.textContent='Nusxa olib bo\'lmadi, matnni belgilab nusxalang.'}
 });
+}
+</script>
+<script>
+{
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('.btn');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');
+ s.className='ripple';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+ b.appendChild(s);s.addEventListener('animationend',()=>s.remove());
+});
+const links=[...document.querySelectorAll('nav .links a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}
 }
 </script>
 </body>
