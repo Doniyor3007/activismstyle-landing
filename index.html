@@ -159,6 +159,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 @media(hover:none){.card:hover,.step:hover,.plaque:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="yangi-yil.css">
 </head>
 <body>
 <header>
@@ -330,5 +331,6 @@ const links=[...document.querySelectorAll('nav .links a')],secs=links.map(a=>doc
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}
 }
 </script>
+<script src="yangi-yil.js" defer></script>
 </body>
 </html>
