@@ -1,4 +1,4 @@
-/* Yangi yil bezaklari: minimal chiroqlar, sovg'a qutisi, piksel archa, qor bola, qor parchalari */
+/* Yangi yil bezaklari: minimal chiroqlar, sovg'a qutisi, 3D archa, qor bola, qor parchalari */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -44,80 +44,54 @@
 </svg>`);
   }
 
-  /* --- Piksel archa (kod bilan chizilgan) --- */
+  /* --- 3D archa (Blender render) + kod bilan yonib-o'chadigan chiroqlar --- */
   const hero = document.querySelector('.hero .wrap');
   const h1 = hero && hero.querySelector('h1');
   const cta = hero && hero.querySelector('.cta');
   if (hero && h1 && cta) {
-    const GW = 40, GH = 96, cx = 20;
-    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    const px = Array.from({ length: GH }, () => Array(GW).fill(null));
-    const set = (x, y, c) => { if (x >= 0 && x < GW && y >= 0 && y < GH) px[y][x] = c; };
-    const greens = ['#0a2a18', '#103d25', '#185433', '#226d42', '#338a55', '#53a96b'];
-    const tiers = [[6, 30, 1, 10], [20, 50, 4, 14], [38, 70, 6, 17], [56, 84, 8, 19.5]];
-    for (let y = 6; y < 84; y++) {
-      let hw = -1, tipRow = false;
-      for (const [y0, y1, w0, w1] of tiers) if (y >= y0 && y < y1) {
-        const w = w0 + (w1 - w0) * (y - y0) / (y1 - y0);
-        if (w > hw) { hw = w; tipRow = y >= y1 - 3; }
-      }
-      for (let x = 0; x < GW; x++) {
-        const dx = x + 0.5 - cx;
-        if (Math.abs(dx) > hw) continue;
-        if (tipRow && Math.abs(dx) > hw - 4 && (x % 4) > 1) continue; // shox uchlari
-        const sh = dx / hw;
-        let i = Math.round(2.7 - sh * 1.5 + (rnd() - 0.5) * 1.8 - (Math.abs(sh) > 0.85 ? 0.8 : 0));
-        set(x, y, greens[Math.max(0, Math.min(5, i))]);
-      }
-    }
-    for (let y = 82; y < 90; y++) for (let x = cx - 3; x < cx + 3; x++) set(x, y, x < cx ? '#5e3c23' : '#45291a');
-    const box = (x0, y0, x1, y1, c, cs, rib, rx, ry) => {
-      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, x === x1 || y === y1 ? cs : c);
-      for (let y = y0; y <= y1; y++) { set(rx, y, rib); set(rx + 1, y, rib); }
-      for (let x = x0; x <= x1; x++) set(x, ry, rib);
-      [[-3, -2], [-2, -1], [-1, -1], [2, -1], [3, -1], [4, -2], [0, -1], [1, -1]].forEach(([a, b]) => set(rx + a, y0 + b, rib));
-    };
-    box(2, 81, 16, 95, '#d2ac62', '#a8843f', '#c41e2a', 8, 87);
-    box(23, 85, 37, 95, '#f1e9da', '#c9bea8', '#c41e2a', 29, 90);
-    box(15, 89, 23, 95, '#b51f2a', '#861620', '#e9c46a', 18, 92);
-    const star = [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [-1, 2], [-2, 2], [1, 2], [2, 2], [-1, 1], [1, 1], [-1, 3], [1, 3], [-2, 4], [2, 4], [0, -1], [-3, 2], [3, 2]];
-    const lights = [];
-    for (let k = 0; k < 7; k++) for (let x = 1; x < GW - 1; x += 3) {
-      const y = Math.round(9 + k * 11 + (x - cx) * 0.42 + Math.sin(x * 0.5) * 1.2);
-      if (y > 6 && y < 82 && px[y] && px[y][x] && greens.includes(px[y][x])) {
-        const r = rnd();
-        lights.push({ x, y, c: r < 0.68 ? [255, 241, 196] : r < 0.9 ? [255, 206, 102] : [255, 96, 84], ph: rnd() * 6.28, sp: 1.5 + rnd() * 2.5 });
-      }
-    }
-    for (let k = 0; k < 12; k++) { // bezak sharlar
-      const x = 4 + Math.floor(rnd() * 32), y = 14 + Math.floor(rnd() * 66);
-      if (px[y][x] && greens.includes(px[y][x]) && !lights.some(l => Math.abs(l.x - x) < 2 && Math.abs(l.y - y) < 2)) set(x, y, rnd() < 0.5 ? '#d1323f' : '#e7c46a');
-    }
+    const META = {"w":462,"h":825,"b":[[0.1883,0.7894],[0.2597,0.7944],[0.3637,0.796],[0.4853,0.7932],[0.6058,0.7859],[0.7075,0.7743],[0.7762,0.7601],[0.2043,0.7013],[0.2557,0.7046],[0.3396,0.7057],[0.4442,0.7036],[0.554,0.698],[0.6527,0.6893],[0.7263,0.678],[0.7657,0.6654],[0.2623,0.6166],[0.3271,0.6166],[0.4139,0.6146],[0.5103,0.6101],[0.6021,0.6032],[0.6761,0.5943],[0.7227,0.5842],[0.2785,0.5301],[0.3256,0.529],[0.3947,0.5264],[0.476,0.5224],[0.5576,0.5167],[0.6279,0.5097],[0.6775,0.5015],[0.3027,0.4452],[0.3346,0.4426],[0.3868,0.4395],[0.4522,0.4355],[0.5212,0.4304],[0.5841,0.4245],[0.6324,0.4179],[0.6602,0.4109],[0.353,0.3576],[0.39,0.3536],[0.4394,0.3493],[0.4942,0.3445],[0.5466,0.3391],[0.5896,0.3337],[0.6177,0.3279],[0.38,0.2736],[0.4038,0.269],[0.438,0.2642],[0.4777,0.2593],[0.5172,0.2544],[0.5513,0.2493],[0.5756,0.2442],[0.4278,0.1853],[0.4482,0.1803],[0.4726,0.1752],[0.4975,0.1703],[0.5194,0.1655],[0.5357,0.1607],[0.5447,0.1561],[0.4275,0.4096],[0.7611,0.711],[0.6594,0.5506],[0.3116,0.4997],[0.3492,0.35],[0.3604,0.2972],[0.3532,0.4786],[0.2213,0.8131],[0.3373,0.4092],[0.55,0.1921],[0.7036,0.5762],[0.533,0.6632],[0.2987,0.8055],[0.6174,0.3661],[0.3878,0.7132],[0.3495,0.3474],[0.5592,0.3867],[0.2819,0.7853],[0.456,0.1798],[0.4841,0.226],[0.5711,0.2979],[0.4845,0.5596],[0.5409,0.5851],[0.4521,0.2357],[0.4828,0.5356],[0.2824,0.614],[0.3121,0.6407],[0.6553,0.5086],[0.3885,0.5824],[0.4077,0.2337],[0.6383,0.3902]],"s":[0.4881,0.0436]};
+    const GW = META.w, GH = META.h;
     const el = document.createElement('div');
     el.className = 'ny-tree';
     el.setAttribute('aria-hidden', 'true');
-    const base = document.createElement('canvas'), glow = document.createElement('canvas');
-    glow.className = 'glow';
-    base.width = glow.width = GW; base.height = glow.height = GH;
-    el.append(glow, base);
-    const bctx = base.getContext('2d'), gctx = glow.getContext('2d');
-    const off = document.createElement('canvas'); off.width = GW; off.height = GH;
-    const octx = off.getContext('2d');
-    for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) if (px[y][x]) { octx.fillStyle = px[y][x]; octx.fillRect(x, y, 1, 1); }
-    const paint = (t) => {
-      bctx.clearRect(0, 0, GW, GH); bctx.drawImage(off, 0, 0);
-      gctx.clearRect(0, 0, GW, GH);
-      const sb = 0.75 + 0.25 * Math.sin(t * 2);
-      for (const [a, b] of star) {
-        bctx.fillStyle = `rgba(255,${200 + 40 * sb | 0},90,1)`; bctx.fillRect(cx + a, 1 + b, 1, 1);
-        gctx.fillStyle = `rgba(255,214,110,${0.8 * sb})`; gctx.fillRect(cx + a - 1, b, 3, 3);
+    const img = new Image();
+    img.src = 'archa-3d.webp'; img.alt = ''; img.decoding = 'async'; img.width = GW; img.height = GH;
+    const cv = document.createElement('canvas');
+    el.append(img, cv);
+    const ctx = cv.getContext('2d');
+    let seed = 5; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const bulbs = META.b.map(([x, y]) => ({ x, y, ph: rnd() * 6.28, sp: 1.2 + rnd() * 2.2, warm: rnd() }));
+    let cw = 0, ch = 0, dpr = 1;
+    const fit = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      cw = el.clientWidth; ch = el.clientHeight;
+      cv.width = Math.max(1, (cw + 60) * dpr); cv.height = Math.max(1, (ch + 80) * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 30 * dpr, 50 * dpr);
+    };
+    let speed = 1, target = 1, clock = 0;
+    el.addEventListener('pointerenter', () => { target = 4.5; });
+    el.addEventListener('pointerleave', () => { target = 1; });
+    const paint = (dt) => {
+      speed += (target - speed) * Math.min(1, dt * 4);
+      clock += dt * speed;
+      ctx.clearRect(-30, -50, cw + 60, ch + 80);
+      ctx.globalCompositeOperation = 'lighter';
+      const r0 = Math.max(3, cw * 0.022), hot = (speed - 1) / 3.5;
+      for (const b of bulbs) {
+        const v = Math.max(0, Math.sin(clock * b.sp + b.ph));
+        const k = v * v * (0.75 + 0.35 * hot);
+        if (k < 0.02) continue;
+        const x = b.x * cw, y = b.y * ch, r = r0 * (1.2 + k * 1.8);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        const c = b.warm < 0.75 ? '255,214,140' : '255,170,90';
+        g.addColorStop(0, `rgba(255,250,230,${0.95 * k})`); g.addColorStop(0.25, `rgba(${c},${0.55 * k})`); g.addColorStop(1, `rgba(${c},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
       }
-      for (const l of lights) {
-        const v = 0.25 + 0.75 * Math.max(0, Math.sin(t * l.sp + l.ph));
-        const [r, g, b] = l.c;
-        bctx.fillStyle = `rgba(${r},${g},${b},${0.35 + 0.65 * v})`; bctx.fillRect(l.x, l.y, 1, 1);
-        gctx.fillStyle = `rgba(${r},${g},${b},${v})`; gctx.fillRect(l.x - 1, l.y - 1, 3, 3);
-      }
+      const sx = META.s[0] * cw, sy = META.s[1] * ch, sk = 0.55 + 0.45 * Math.sin(clock * 1.6), sr = cw * (0.13 + 0.04 * sk);
+      const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      sg.addColorStop(0, `rgba(255,236,170,${0.7 * sk + 0.2})`); sg.addColorStop(0.3, `rgba(255,190,80,${0.35 * sk})`); sg.addColorStop(1, 'rgba(255,170,60,0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 6.283); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
     };
     const layout = () => {
       const col = h1.parentElement;
@@ -143,16 +117,22 @@
       } else {
         col.style.paddingLeft = ''; hero.style.gridTemplateColumns = '';
         if (el.parentElement !== cta) { el.classList.add('inline'); cta.insertBefore(el, cta.firstChild); }
-        Object.assign(el.style, { width: '34px', height: '82px', left: '', top: '' });
+        Object.assign(el.style, { width: '50px', height: Math.round(50 * GH / GW) + 'px', left: '', top: '' });
       }
+    
+      fit();
     };
     layout();
     let lt; addEventListener('resize', () => { clearTimeout(lt); lt = setTimeout(layout, 150); });
     document.fonts && document.fonts.ready.then(layout);
-    let vis = true, lastP = 0;
+    let vis = true, last = performance.now();
     if ('IntersectionObserver' in window) new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(el);
-    const loop = (now) => { if (vis && !document.hidden && now - lastP > 90) { lastP = now; paint(now / 1000); } requestAnimationFrame(loop); };
-    paint(0);
+    const loop = (now) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      if (vis && !document.hidden && dt > 0.033) { last = now; paint(dt); }
+      else if (!vis || document.hidden) last = now;
+      requestAnimationFrame(loop);
+    };
     if (!reduce) requestAnimationFrame(loop);
   }
 
