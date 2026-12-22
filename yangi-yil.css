@@ -1,15 +1,13 @@
 /* ===== Yangi yil bezaklari =====
    O'chirish uchun: index.html dan yangi-yil.css va yangi-yil.js qatorlarini olib tashlang. */
 
-/* --- Archa chiroqlari (header ostida) --- */
-.ny-lights{position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;overflow:visible;z-index:6}
-.ny-lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ny-lights .wire{fill:none;stroke:#55644a;stroke-width:1.6;opacity:.85}
-.ny-bulb{position:absolute;width:10px;height:16px;margin-left:-5px;transform-origin:50% 0;animation:ny-swing 3.2s ease-in-out infinite alternate}
-.ny-bulb::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;border-radius:2px;background:#5b5446}
-.ny-bulb i{position:absolute;inset:0;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 6px 2px var(--c),0 0 16px 4px var(--c);animation:ny-blink var(--t,3s) steps(1,end) infinite;animation-delay:var(--d,0s)}
-@keyframes ny-blink{0%{opacity:1;filter:brightness(1.25)}50%{opacity:.18;box-shadow:none;filter:brightness(.6)}}
-@keyframes ny-swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+/* --- Minimal chiroqlar: to'g'ri ingichka sim, qor parchasi shaklidagi chiroqchalar --- */
+.ny-lights{position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;z-index:6;display:flex;justify-content:space-around;align-items:center}
+.ny-lights::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(243,213,138,.35) 8%,rgba(243,213,138,.35) 92%,transparent)}
+.ny-flake{position:relative;width:11px;height:11px;color:var(--c);opacity:.22;animation:ny-chase var(--t) linear infinite;animation-delay:var(--d)}
+.ny-flake svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 6px currentColor)}
+@keyframes ny-chase{0%,100%{opacity:.22}8%,30%{opacity:1}40%{opacity:.22}}
+@media(max-width:600px){.ny-flake{width:9px;height:9px}}
 
 /* --- Sovg'a qutisi (logo rasmining chap yuqori burchagi) --- */
 .ny-gift{position:absolute;left:-34px;top:calc(12% - 52px);width:104px;z-index:3;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55));animation:ny-hop 3.6s ease-in-out infinite;transform-origin:50% 100%}
@@ -20,22 +18,23 @@
 @keyframes ny-spark{0%,74%,100%{opacity:0;transform:translateY(4px) scale(.6)}82%{opacity:1;transform:translateY(-6px) scale(1)}92%{opacity:0;transform:translateY(-12px) scale(.8)}}
 @media(max-width:600px){.ny-gift{width:60px;left:-6px;top:calc(30% - 30px)}}
 
-/* --- Qorbobo "Ariza qoldirish" tugmasini bosib turadi --- */
-.ny-cta-pri{position:relative;display:inline-flex}
-.ny-santa{position:absolute;right:-50px;bottom:-4px;width:62px;pointer-events:none;z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-.ny-santa .arm{transform-origin:36px 46px;animation:ny-poke 2.4s ease-in-out infinite}
-.ny-santa .body{animation:ny-lean 2.4s ease-in-out infinite;transform-origin:40px 86px}
-.ny-santa .pom{animation:ny-pom 2.4s ease-in-out infinite;transform-origin:52px 10px}
-.ny-cta-pri .btn.pri{animation:ny-press 2.4s ease-in-out infinite}
-@keyframes ny-poke{0%,30%,100%{transform:rotate(0)}45%,60%{transform:rotate(-28deg)}}
-@keyframes ny-lean{0%,30%,100%{transform:rotate(0)}45%,60%{transform:rotate(-5deg)}}
-@keyframes ny-pom{0%,30%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}65%{transform:rotate(8deg)}}
-@keyframes ny-press{0%,42%,64%,100%{transform:none;box-shadow:0 6px 18px rgba(217,174,82,.18)}48%,58%{transform:scale(.95);box-shadow:0 0 0 4px rgba(243,213,138,.25),0 0 26px rgba(243,213,138,.55)}}
-.ny-cta-pri + .btn{margin-left:44px}
-.ny-cta-pri .btn.pri:hover{animation-play-state:paused}
-@media(max-width:420px){.ny-santa{width:50px;right:-42px}.ny-cta-pri + .btn{margin-left:0}}
+/* --- Piksel archa --- */
+.hero .wrap{position:relative}
+.ny-tree{position:absolute;pointer-events:none;z-index:1}
+.ny-tree canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.ny-tree .glow{filter:blur(4px);mix-blend-mode:screen}
+.ny-tree.inline{position:relative;display:inline-block;flex:none;align-self:flex-end}
+
+/* --- Qor bola raqamlar ustida sakraydi --- */
+.steps{position:relative}
+.ny-snowman{position:absolute;left:0;top:0;width:30px;height:40px;pointer-events:none;z-index:3;scale:1.2;translate:0 -4px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45));will-change:transform}
+.step.ny-hit::before{animation:ny-hit .9s ease-out}
+@keyframes ny-hit{0%{box-shadow:0 0 0 0 rgba(243,213,138,.9),0 0 0 0 rgba(243,213,138,.7);background:#5a4a24;color:#fff}40%{box-shadow:0 0 0 10px rgba(243,213,138,0),0 0 34px 12px rgba(243,213,138,.75);background:#4a3d20;color:#fff}100%{box-shadow:0 0 0 16px rgba(243,213,138,0),0 0 0 0 rgba(243,213,138,0)}}
+.ny-burst{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff3c4;box-shadow:0 0 8px 2px rgba(243,213,138,.9);pointer-events:none;z-index:2}
 
 /* --- Qor parchalari --- */
 #ny-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4}
 
-@media(prefers-reduced-motion:reduce){#ny-snow{display:none}.ny-bulb,.ny-bulb i,.ny-gift,.ny-gift *,.ny-santa *,.ny-cta-pri .btn.pri{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#ny-snow,.ny-snowman{display:none}.ny-flake,.ny-gift,.ny-gift *{animation:none!important}.ny-flake{opacity:.8}}
+.hero .cta{align-items:center}
+.ledger{min-width:250px}
