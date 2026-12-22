@@ -99,14 +99,16 @@
       let wide = innerWidth >= 1100;
       if (wide) {
         if (el.parentElement !== hero) { el.classList.remove('inline'); hero.appendChild(el); }
-        const cr = col.getBoundingClientRect(), hr0 = hero.getBoundingClientRect();
-        const gap = parseFloat(getComputedStyle(hero).columnGap) || 40;
-        const estH = cta.getBoundingClientRect().bottom - h1.getBoundingClientRect().top;
-        const w0 = Math.round(estH * GW / GH), pad = Math.max(0, w0 + 30 - (cr.left - 12));
-        if (pad > 0) {
-          const imgW = hr0.width - (cr.width + pad) - gap;
-          if (imgW < 340) wide = false;
-          else { hero.style.gridTemplateColumns = `${cr.width + pad}px minmax(0,1fr)`; col.style.paddingLeft = pad + 'px'; }
+        const hr = hero.getBoundingClientRect(), gap = parseFloat(getComputedStyle(hero).columnGap) || 40;
+        const origW = col.getBoundingClientRect().width, free = col.getBoundingClientRect().left - 12;
+        let pad = 0, textW = origW;
+        for (let k = 0; k < 4; k++) {
+          const h = cta.getBoundingClientRect().bottom - h1.getBoundingClientRect().top, w = h * GW / GH;
+          pad = Math.max(0, Math.ceil(w + 30 - free));
+          textW = Math.max(560, Math.min(origW, hr.width - pad - gap - 400));
+          if (hr.width - pad - gap - textW < 330) { wide = false; break; }
+          hero.style.gridTemplateColumns = `${Math.round(pad + textW)}px minmax(0,1fr)`;
+          col.style.paddingLeft = pad + 'px';
         }
       }
       if (wide) {
@@ -117,9 +119,8 @@
       } else {
         col.style.paddingLeft = ''; hero.style.gridTemplateColumns = '';
         if (el.parentElement !== cta) { el.classList.add('inline'); cta.insertBefore(el, cta.firstChild); }
-        Object.assign(el.style, { width: '50px', height: Math.round(50 * GH / GW) + 'px', left: '', top: '' });
+        const iw = innerWidth >= 900 ? 66 : 50; Object.assign(el.style, { width: iw + 'px', height: Math.round(iw * GH / GW) + 'px', left: '', top: '' });
       }
-    
       fit();
     };
     layout();
@@ -143,7 +144,7 @@
     const sm = document.createElement('div');
     sm.className = 'ny-snowman';
     sm.setAttribute('aria-hidden', 'true');
-    sm.innerHTML = `<svg viewBox="0 0 30 40" width="30" height="40">
+    sm.innerHTML = `<svg viewBox="0 0 30 40" width="36" height="48">
       <circle cx="15" cy="29" r="9.5" fill="#f4f6f8"/><circle cx="15" cy="29" r="9.5" fill="url(#nySm)"/>
       <circle cx="15" cy="15" r="7" fill="#fbfcfd"/>
       <defs><radialGradient id="nySm" cx=".35" cy=".3" r=".8"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#9fb3c8" stop-opacity=".55"/></radialGradient></defs>
@@ -158,12 +159,12 @@
     let pts = [];
     const measure = () => {
       const r0 = stepsBox.getBoundingClientRect();
-      pts = steps.map(s => { const r = s.getBoundingClientRect(); return { x: r.left - r0.left + 22 + 18 - 15, y: r.top - r0.top - 19 - 40 + 3, cx: r.left - r0.left + 40, cy: r.top - r0.top - 1 }; });
+      pts = steps.map(s => { const r = s.getBoundingClientRect(); return { x: r.left - r0.left + 22 + 18 - 18, y: r.top - r0.top - 19 - 48 + 3, cx: r.left - r0.left + 40, cy: r.top - r0.top - 1 }; });
     };
     measure();
     addEventListener('resize', measure);
     const tr = (x, y, sx = 1, sy = 1) => `translate(${x}px,${y}px) scale(${sx},${sy})`;
-    sm.style.transformOrigin = '15px 40px';
+    sm.style.transformOrigin = '18px 48px';
     sm.style.transform = tr(pts[0].x, pts[0].y - 60);
     sm.style.opacity = '0';
     const burst = (p) => {
