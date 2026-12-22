@@ -158,6 +158,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 .cinfo div:hover{background:rgba(217,174,82,.08);transform:translateX(4px);border-left-color:var(--gold2)}
 @media(hover:none){.card:hover,.step:hover,.plaque:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* aloqa */
+.cinfo{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.cinfo a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-left:2px solid var(--gold);background:rgba(255,255,255,.03);border-radius:0 12px 12px 0;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;transition:background .3s ease,transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.cinfo a:hover{background:rgba(217,174,82,.09);transform:translateX(4px);border-left-color:var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.cinfo small{font-weight:400}
+.ci{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(217,174,82,.14);color:var(--gold2)}
+.ci svg{width:20px;height:20px}
+.fcontact{display:flex;flex-wrap:wrap;gap:6px 18px}.fcontact a{color:var(--ink);text-decoration:none}.fcontact a:hover{color:var(--gold2)}
+.social{display:flex;gap:10px}
+.social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold2);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.social a:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(217,174,82,.1);box-shadow:0 0 18px rgba(217,174,82,.3)}
+.social svg{width:20px;height:20px}
 /* moslashuvchan dizayn */
 .hero .wrap>div:first-child{container-type:inline-size;min-width:0}
 .hero h1{font-size:clamp(26px,5vw,54px);font-size:clamp(25px,9cqi,56px)}
@@ -307,11 +319,11 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
    <h2>Bepul maslahat oling</h2>
    <p class="lead">Arizani to'ldiring, mutaxassisimiz siz bilan bog'lanib, hisob holatingizni bepul ko'rib chiqadi.</p>
    <div class="cinfo">
-    <div><small>Telefon</small>+998 __ ___ __ __</div>
-    <div><small>Telegram</small>@__________</div>
-    <div><small>Manzil</small>Toshkent sh., ______________</div>
+    <a href="tel:+998997051092"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3h3l1.5 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"/></svg></span><span><small>Telefon</small>+998 99 705 10 92</span></a>
+    <a href="tel:+998973018455"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3h3l1.5 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"/></svg></span><span><small>Telefon</small>+998 97 301 84 55</span></a>
+    <a href="https://t.me/activism_trading" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6zM9.9 14.3l-.4 3.9-1.4-4.6 9.6-6.1-7.8 6.8z"/></svg></span><span><small>Telegram</small>@activism_trading</span></a>
+    <a href="https://www.instagram.com/activism.trading/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 2.9h10A4.1 4.1 0 0 1 21.1 7v10a4.1 4.1 0 0 1-4.1 4.1H7A4.1 4.1 0 0 1 2.9 17V7A4.1 4.1 0 0 1 7 2.9z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></span><span><small>Instagram</small>activism.trading</span></a>
    </div>
-   <p class="note" style="margin-top:12px">Aloqa ma'lumotlari keyin to'ldiriladi.</p>
   </div>
   <div>
    <form id="f" novalidate>
@@ -328,7 +340,7 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
     </select></label>
     <label class="full">Izoh<textarea id="fMsg" name="msg" placeholder="Faoliyat turi, soliq rejimi, xodimlar soni..."></textarea></label>
     <div class="full"><button class="btn pri" type="submit">Ariza tayyorlash</button> <span id="err" class="note"></span></div>
-    <div class="out full" id="out"><strong>Ariza matni tayyor</strong><pre id="txt"></pre><button class="btn sec" type="button" id="copy">Nusxa olish</button> <a class="btn pri" id="tg" href="#" target="_blank" rel="noopener">Telegram orqali yuborish</a> <span class="note" id="cm">Matn nusxalanadi, Telegram oynasiga joylab yuboring.</span></div>
+    <div class="out full" id="out"><strong>Ariza matni tayyor</strong><pre id="txt"></pre><button class="btn sec" type="button" id="copy">Nusxa olish</button> <a class="btn pri" id="tg" href="https://t.me/activism_trading" target="_blank" rel="noopener">Telegram orqali yuborish</a> <span class="note" id="cm">Matn nusxalanadi, Telegram oynasiga joylab yuboring.</span></div>
    </form>
   </div>
  </div>
@@ -339,6 +351,8 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
  <div class="wrap">
   <a class="brand" href="#top"><img src="mark.webp" alt=""><b>Activism</b> <span>Style</span></a>
   <span>Buxgalteriya autsorsing, soliq hisobotlari va buxgalterlik xulosalari</span>
+  <div class="fcontact"><a href="tel:+998997051092">+998 99 705 10 92</a><a href="tel:+998973018455">+998 97 301 84 55</a></div>
+  <div class="social"><a href="https://t.me/activism_trading" target="_blank" rel="noopener" aria-label="Telegram: @activism_trading"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6zM9.9 14.3l-.4 3.9-1.4-4.6 9.6-6.1-7.8 6.8z"/></svg></a><a href="https://www.instagram.com/activism.trading/" target="_blank" rel="noopener" aria-label="Instagram: activism.trading"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 2.9h10A4.1 4.1 0 0 1 21.1 7v10a4.1 4.1 0 0 1-4.1 4.1H7A4.1 4.1 0 0 1 2.9 17V7A4.1 4.1 0 0 1 7 2.9z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></div>
   <span>© 2026 ACTIVISM STYLE</span>
  </div>
 </footer>
