@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{@remember}}
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.desc}}">
+<link rel="canonical" href="https://activismstyle.uz{{path}}">
+<link rel="alternate" hreflang="uz" href="https://activismstyle.uz/">
+<link rel="alternate" hreflang="ru" href="https://activismstyle.uz/ru/">
+<link rel="alternate" hreflang="en" href="https://activismstyle.uz/en/">
+<link rel="alternate" hreflang="x-default" href="https://activismstyle.uz/">
+<link rel="icon" href="/mark.webp">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.desc}}">
+<meta property="og:image" content="https://activismstyle.uz/hero-3d.webp">
+<meta property="og:locale" content="{{meta.og_locale}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+SC:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{@style}}
+</style>
+<link rel="stylesheet" href="/assets/chat.css">
+<link rel="stylesheet" href="/yangi-yil.css">
+</head>
+<body>
+<header>
+<nav>
+ <a class="brand" href="{{home}}#top"><img src="/mark.webp" alt=""><b>Activism</b> <span>Style</span></a>
+ <div class="links" id="menu"><a href="#xizmatlar">{{nav.services}}</a><a href="#jarayon">{{nav.process}}</a><a href="#savollar">{{nav.faq}}</a><a href="#ariza">{{nav.contact}}</a></div>
+ <div class="lang" data-lang="{{lang}}">
+  <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{nav.lang}}">{{@icon.globe}}<span>{{lang_short}}</span></button>
+  <div class="lang-menu" role="menu">
+   <a role="menuitem" href="/" hreflang="uz" lang="uz" data-l="uz">O'zbekcha</a>
+   <a role="menuitem" href="/ru/" hreflang="ru" lang="ru" data-l="ru">Русский</a>
+   <a role="menuitem" href="/en/" hreflang="en" lang="en" data-l="en">English</a>
+  </div>
+ </div>
+ <a class="btn pri nav-cta" href="#ariza">{{nav.cta}}</a>
+ <button class="menu-btn" type="button" aria-label="{{nav.menu}}" aria-expanded="false" aria-controls="menu"><span></span></button>
+</nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>{{@hero.h1}}</h1>
+   <p class="lead">{{hero.lead}}</p>
+   <div class="cta"><a class="btn pri" href="#ariza">{{hero.cta1}}</a><a class="btn sec" href="#xizmatlar">{{hero.cta2}}</a></div>
+   <div class="facts"><span>{{hero.f1}}</span><span>{{hero.f2}}</span><span>{{hero.f3}}</span></div>
+  </div>
+  <div class="heroart">
+   <div class="plaque"><img src="/hero-3d.webp" alt="{{hero.img_alt}}" width="920" height="920" fetchpriority="high"></div>
+   <div class="ledger" aria-hidden="true">
+    <strong>{{ledger.title}}</strong>
+    <i>{{ledger.r1}} <span class="ok">{{ledger.done}}</span></i>
+    <i>{{ledger.r2}} <span class="ok">{{ledger.done}}</span></i>
+    <i>{{ledger.r3}} <span class="ok">{{ledger.ready}}</span></i>
+    <i>{{ledger.r4}} <span class="ok">{{ledger.ready}}</span></i>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band pains" id="muammolar">
+ <div class="wrap">
+  <h2>{{pains.h}}</h2>
+  <p class="lead">{{pains.lead}}</p>
+  <div class="pain-grid">
+   <article class="pain"><span class="pi">{{@icon.p1}}</span><h3>{{pains.p1}}</h3><p><span class="pa">{{@icon.arrow}}</span>{{pains.s1}}</p></article>
+   <article class="pain"><span class="pi">{{@icon.p2}}</span><h3>{{pains.p2}}</h3><p><span class="pa">{{@icon.arrow}}</span>{{pains.s2}}</p></article>
+   <article class="pain"><span class="pi">{{@icon.p3}}</span><h3>{{pains.p3}}</h3><p><span class="pa">{{@icon.arrow}}</span>{{pains.s3}}</p></article>
+   <article class="pain"><span class="pi">{{@icon.p4}}</span><h3>{{pains.p4}}</h3><p><span class="pa">{{@icon.arrow}}</span>{{pains.s4}}</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band svc" id="xizmatlar">
+ <div class="wrap">
+  <h2>{{svc.h}}</h2>
+  <p class="lead">{{svc.lead}}</p>
+  <div class="grid3">
+   <article class="card">{{@icon.svc1}}<h3>{{svc.t1}}</h3><p>{{svc.d1}}</p><ul><li>{{svc.b11}}</li><li>{{svc.b12}}</li><li>{{svc.b13}}</li></ul></article>
+   <article class="card">{{@icon.svc2}}<h3>{{svc.t2}}</h3><p>{{svc.d2}}</p><ul><li>{{svc.b21}}</li><li>{{svc.b22}}</li><li>{{svc.b23}}</li></ul></article>
+   <article class="card">{{@icon.svc3}}<h3>{{svc.t3}}</h3><p>{{svc.d3}}</p><ul><li>{{svc.b31}}</li><li>{{svc.b32}}</li><li>{{svc.b33}}</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="band offer" id="taklif">
+ <div class="wrap" id="taklif-blok">
+  <div class="offer-box">
+   <div><h2>{{offer.h}}</h2><p class="lead">{{offer.lead}}</p></div>
+   <a class="btn pri" href="{{offer_href}}">{{offer.btn}}</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="jarayon">
+ <div class="wrap">
+  <h2>{{steps.h}}</h2>
+  <p class="lead">{{steps.lead}}</p>
+  <div class="steps">
+   <div class="step"><h3>{{steps.t1}}</h3><p>{{steps.d1}}</p></div>
+   <div class="step"><h3>{{steps.t2}}</h3><p>{{steps.d2}}</p></div>
+   <div class="step"><h3>{{steps.t3}}</h3><p>{{steps.d3}}</p></div>
+   <div class="step"><h3>{{steps.t4}}</h3><p>{{steps.d4}}</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq" id="savollar">
+ <div class="wrap">
+  <h2>{{faq.h}}</h2>
+  <details><summary>{{faq.q1}}</summary><p>{{faq.a1}}</p></details>
+  <details><summary>{{faq.q2}}</summary><p>{{faq.a2}}</p></details>
+  <details><summary>{{faq.q3}}</summary><p>{{faq.a3}}</p></details>
+  <details><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
+  <details><summary>{{faq.q5}}</summary><p>{{faq.a5}}</p></details>
+ </div>
+</section>
+
+<section class="band contact" id="ariza">
+ <div class="wrap">
+  <div>
+   <h2>{{contact.h}}</h2>
+   <p class="lead">{{contact.lead}}</p>
+   <div class="cinfo">
+    <a href="tel:+998997051092"><span class="ci">{{@icon.phone}}</span><span><small>{{contact.phone}}</small>+998 99 705 10 92</span></a>
+    <a href="tel:+998973018455"><span class="ci">{{@icon.phone}}</span><span><small>{{contact.phone}}</small>+998 97 301 84 55</span></a>
+    <a href="https://t.me/activism_trading" target="_blank" rel="noopener"><span class="ci">{{@icon.tg}}</span><span><small>Telegram</small>@activism_trading</span></a>
+    <a href="https://www.instagram.com/activism.trading/" target="_blank" rel="noopener"><span class="ci">{{@icon.ig}}</span><span><small>Instagram</small>activism.trading</span></a>
+   </div>
+  </div>
+  <div>
+   <form id="f" novalidate>
+    <label>{{form.name}}<input id="fName" name="name" autocomplete="name" required></label>
+    <label>{{form.phone}}<input id="fPhone" name="tel" type="tel" autocomplete="tel" placeholder="+998" required></label>
+    <label class="full">{{form.company}}<input id="fCompany" name="company" autocomplete="organization"></label>
+    <label class="full">{{form.service}}<select id="fService" name="service">
+     <option>{{form.o1}}</option>
+     <option>{{form.o2}}</option>
+     <option>{{form.o3}}</option>
+     <option>{{form.o4}}</option>
+     <option>{{form.o5}}</option>
+    </select></label>
+    <label class="full">{{form.note}}<textarea id="fMsg" name="msg" placeholder="{{form.note_ph}}"></textarea></label>
+    <div class="full"><button class="btn pri" type="submit">{{form.submit}}</button> <span id="err" class="note" role="alert"></span></div>
+    <div class="out full" id="out"><strong>{{form.ready}}</strong><pre id="txt"></pre><button class="btn sec" type="button" id="copy">{{form.copy}}</button> <a class="btn pri" id="tg" href="https://t.me/activism_trading" target="_blank" rel="noopener">{{form.send_tg}}</a> <span class="note" id="cm">{{form.hint}}</span></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="brand" href="{{home}}#top"><img src="/mark.webp" alt=""><b>Activism</b> <span>Style</span></a>
+  <span>{{footer.tag}}</span>
+  <div class="fcontact"><a href="tel:+998997051092">+998 99 705 10 92</a><a href="tel:+998973018455">+998 97 301 84 55</a></div>
+  <div class="social"><a href="https://t.me/activism_trading" target="_blank" rel="noopener" aria-label="Telegram: @activism_trading">{{@icon.tg}}</a><a href="https://www.instagram.com/activism.trading/" target="_blank" rel="noopener" aria-label="Instagram: activism.trading">{{@icon.ig}}</a></div>
+  <span>© 2026 ACTIVISM STYLE</span>
+ </div>
+</footer>
+
+<script type="application/json" id="i18n-data">{{@json}}</script>
+<script>
+{
+const T=JSON.parse(document.getElementById('i18n-data').textContent).form;
+const f=document.getElementById('f'),out=document.getElementById('out'),txt=document.getElementById('txt'),err=document.getElementById('err'),cm=document.getElementById('cm');
+const g=i=>document.getElementById(i).value.trim();
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!g('fName')||!g('fPhone')){err.textContent=T.err;return}
+ err.textContent='';
+ txt.textContent=[T.lead_title,T.f_name+': '+g('fName'),T.f_phone+': '+g('fPhone'),T.f_company+': '+(g('fCompany')||'-'),T.f_service+': '+g('fService'),T.f_note+': '+(g('fMsg')||'-')].join('\n');
+ out.classList.add('show');
+});
+document.getElementById('tg').addEventListener('click',()=>{navigator.clipboard?.writeText(txt.textContent).catch(()=>{})});
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(txt.textContent);cm.textContent=T.copied}
+ catch(x){cm.textContent=T.copy_fail}
+});
+}
+{
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('.btn');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');
+ s.className='ripple';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+ b.appendChild(s);s.addEventListener('animationend',()=>s.remove());
+});
+const links=[...document.querySelectorAll('nav .links a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}
+}
+{
+const nav=document.querySelector('nav'),mb=nav.querySelector('.menu-btn'),lw=nav.querySelector('.lang'),lb=lw.querySelector('.lang-btn');
+const close=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+const lclose=()=>{lw.classList.remove('open');lb.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',()=>{lclose();const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+lb.addEventListener('click',()=>{close();const o=lw.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',close));
+lw.querySelectorAll('a').forEach(a=>{if(a.dataset.l===lw.dataset.lang)a.setAttribute('aria-current','true');a.addEventListener('click',()=>{try{localStorage.setItem('as-lang',a.dataset.l)}catch(x){}})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();lclose()}});
+document.addEventListener('click',e=>{if(!nav.contains(e.target))close();if(!lw.contains(e.target))lclose()});
+try{localStorage.setItem('as-lang',lw.dataset.lang)}catch(x){}
+}
+</script>
+<script src="/assets/chat.js" defer></script>
+<script src="/yangi-yil.js" defer></script>
+</body>
+</html>

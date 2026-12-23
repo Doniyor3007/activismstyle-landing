@@ -55,7 +55,7 @@
     el.className = 'ny-tree';
     el.setAttribute('aria-hidden', 'true');
     const img = new Image();
-    img.src = 'archa-3d.webp'; img.alt = ''; img.decoding = 'async'; img.width = GW; img.height = GH;
+    img.src = '/archa-3d.webp'; img.alt = ''; img.decoding = 'async'; img.width = GW; img.height = GH;
     const cv = document.createElement('canvas');
     el.append(img, cv);
     const ctx = cv.getContext('2d');

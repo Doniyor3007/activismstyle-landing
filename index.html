@@ -3,14 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACTIVISM STYLE buxgalteriya</title>
-<meta name="description" content="ACTIVISM STYLE: buxgalteriya hisobini yuritish, soliq hisobotlarini topshirish, buxgalterlik xulosalari va eski hisoblarni tiklash. Toshkent.">
-<link rel="icon" href="mark.webp">
-<meta property="og:title" content="ACTIVISM STYLE buxgalteriya">
-<meta property="og:image" content="https://activismstyle.uz/logo.webp">
+<script>try{var l=localStorage.getItem('as-lang');if((l==='ru'||l==='en')&&!/activismstyle\.uz|localhost/.test(document.referrer))location.replace('/'+l+'/'+location.hash)}catch(e){}</script>
+<title>ACTIVISM STYLE | Buxgalteriya autsorsingi</title>
+<meta name="description" content="Buxgalteriya hisobini yuritish, soliq hisobotlari va buxgalterlik xulosalari. Muddatida, shartnoma asosida. Toshkent.">
+<link rel="canonical" href="https://activismstyle.uz/">
+<link rel="alternate" hreflang="uz" href="https://activismstyle.uz/">
+<link rel="alternate" hreflang="ru" href="https://activismstyle.uz/ru/">
+<link rel="alternate" hreflang="en" href="https://activismstyle.uz/en/">
+<link rel="alternate" hreflang="x-default" href="https://activismstyle.uz/">
+<link rel="icon" href="/mark.webp">
+<meta property="og:title" content="ACTIVISM STYLE | Buxgalteriya autsorsingi">
+<meta property="og:description" content="Buxgalteriya hisobini yuritish, soliq hisobotlari va buxgalterlik xulosalari. Muddatida, shartnoma asosida. Toshkent.">
+<meta property="og:image" content="https://activismstyle.uz/hero-3d.webp">
+<meta property="og:locale" content="uz_UZ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+SC:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#211f1c;--bg2:#2b2824;--card:#34302b;--ink:#f3efe7;--mute:#c4bcae;--gold:#d9ae52;--gold2:#f3d58a;--silver:#d8dadc;--line:#4a443c}
 *{box-sizing:border-box;min-width:0}
@@ -211,15 +219,67 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
 @media(min-width:1000px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:619px){.steps{grid-template-columns:minmax(0,1fr);row-gap:30px}}
 
+
+/* til tanlash */
+.lang{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;transition:border-color .25s ease,color .25s ease,box-shadow .25s ease}
+.lang-btn svg{width:18px;height:18px;color:var(--gold2)}
+.lang-btn:hover,.lang.open .lang-btn{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 16px rgba(217,174,82,.18)}
+.lang-btn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:168px;padding:6px;border-radius:14px;background:#2a2723;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:7}
+.lang.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu a{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
+.lang-menu a:hover{background:rgba(217,174,82,.1);color:var(--gold2)}
+.lang-menu a[aria-current]{color:var(--gold2)}
+.lang-menu a[aria-current]::after{content:"";width:10px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg) translateY(-2px)}
+nav .links{margin-left:auto}
+@media(max-width:860px){.lang{margin-left:auto}nav .btn.nav-cta{margin-left:0}}
+@media(max-width:600px){nav .nav-cta{display:none}}
+@media(max-width:420px){.lang-btn{height:40px;padding:0 10px}}
+
+/* muammo -> yechim */
+.pains .lead,.svc .lead,#jarayon .lead{margin:0 0 clamp(28px,4vw,44px)}
+.pain-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pain{padding:26px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease}
+.pain:hover{transform:translateY(-4px);border-color:rgba(217,174,82,.5);box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(217,174,82,.12);color:var(--gold2);margin-bottom:18px}
+.pi svg{width:24px;height:24px}
+.pain h3{font-size:19px;line-height:1.3;margin-bottom:14px}
+.pain p{margin:0;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;display:flex;gap:10px}
+.pa{flex:none;color:var(--gold);margin-top:2px}.pa svg{width:18px;height:18px}
+@media(max-width:1099px){.pain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pain-grid{grid-template-columns:minmax(0,1fr);gap:14px}.pain{padding:22px 20px}}
+
+/* taklif */
+.offer{padding-block:clamp(40px,5vw,64px)}
+.offer-box{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding:clamp(24px,4vw,40px);border-radius:22px;border:1px solid rgba(217,174,82,.45);background:linear-gradient(120deg,rgba(217,174,82,.12),rgba(217,174,82,.02) 60%)}
+.offer-box h2{font-size:clamp(24px,3vw,34px)}
+.offer-box .lead{margin:0}
+.offer-box>div{flex:1 1 420px;min-width:0}
+@media(max-width:560px){.offer-box .btn{width:100%}}
+.faq details:last-of-type{border-bottom:0}
+.ledger i{gap:12px}.ledger .ok{flex:none}
+/* kirill yozuvi uchun sarlavha shrifti (Cinzel'da kirill harflari yo'q) */
+html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3,html[lang=ru] .ledger strong{font-family:"Cormorant SC",Cinzel,Georgia,serif;font-weight:700;letter-spacing:.01em}
+html[lang=ru] h1{line-height:1.02}
 </style>
-<link rel="stylesheet" href="yangi-yil.css">
+<link rel="stylesheet" href="/assets/chat.css">
+<link rel="stylesheet" href="/yangi-yil.css">
 </head>
 <body>
 <header>
 <nav>
- <a class="brand" href="#top"><img src="mark.webp" alt=""><b>Activism</b> <span>Style</span></a>
- <div class="links" id="menu"><a href="#xizmatlar">Xizmatlar</a><a href="#jarayon">Ish jarayoni</a><a href="#kimlar">Kimlar uchun</a><a href="#savollar">Savollar</a></div>
- <a class="btn pri" href="#ariza">Bepul maslahat</a>
+ <a class="brand" href="/#top"><img src="/mark.webp" alt=""><b>Activism</b> <span>Style</span></a>
+ <div class="links" id="menu"><a href="#xizmatlar">Xizmatlar</a><a href="#jarayon">Jarayon</a><a href="#savollar">Savollar</a><a href="#ariza">Aloqa</a></div>
+ <div class="lang" data-lang="uz">
+  <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Tilni tanlash"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></g></svg><span>UZ</span></button>
+  <div class="lang-menu" role="menu">
+   <a role="menuitem" href="/" hreflang="uz" lang="uz" data-l="uz">O'zbekcha</a>
+   <a role="menuitem" href="/ru/" hreflang="ru" lang="ru" data-l="ru">Русский</a>
+   <a role="menuitem" href="/en/" hreflang="en" lang="en" data-l="en">English</a>
+  </div>
+ </div>
+ <a class="btn pri nav-cta" href="#ariza">Bepul maslahat</a>
  <button class="menu-btn" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="menu"><span></span></button>
 </nav>
 </header>
@@ -228,17 +288,17 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
 <section class="band hero">
  <div class="wrap">
   <div>
-   <h1>Buxgalteriyangizni <em>bizga</em> topshiring, biznesingizga e'tibor qarating</h1>
-   <p class="lead">ACTIVISM STYLE buxgalteriya autsorsing kompaniyasi korxonangiz hisobini to'liq yuritadi, soliq hisobotlarini o'z vaqtida tayyorlab soliq organlariga topshiradi va eski hisoblardagi kamchiliklarni tartibga keltiradi.</p>
-   <div class="cta"><a class="btn pri" href="#ariza">Ariza qoldirish</a><a class="btn sec" href="#xizmatlar">Xizmatlarni ko'rish</a></div>
-   <div class="facts"><span>Shtatdagi buxgalterga ehtiyoj yo'q</span><span>Hisobotlar muddatida</span><span>Maxfiylik shartnoma bilan</span></div>
+   <h1>Buxgalteriyangizni <em>bizga</em> topshiring</h1>
+   <p class="lead">Hisob yuritish, soliq hisobotlari va buxgalterlik xulosalari. Siz biznesni rivojlantirasiz, hisobni biz yuritamiz.</p>
+   <div class="cta"><a class="btn pri" href="#ariza">Bepul maslahat olish</a><a class="btn sec" href="#xizmatlar">Xizmatlar</a></div>
+   <div class="facts"><span>Hisobotlar muddatida</span><span>Shtat buxgalteri shart emas</span><span>Maxfiylik shartnomada</span></div>
   </div>
   <div class="heroart">
-   <div class="plaque"><img src="hero-3d.webp" alt="ACTIVISM STYLE 3D logotipi" width="920" height="920" fetchpriority="high"></div>
+   <div class="plaque"><img src="/hero-3d.webp" alt="ACTIVISM STYLE logotipi" width="920" height="920" fetchpriority="high"></div>
    <div class="ledger" aria-hidden="true">
     <strong>Oylik hisobot</strong>
     <i>QQS deklaratsiyasi <span class="ok">Topshirildi</span></i>
-    <i>Foyda solig'i <span class="ok">Topshirildi</span></i>
+    <i>Foyda solig&#x27;i <span class="ok">Topshirildi</span></i>
     <i>Ish haqi va JShDS <span class="ok">Tayyor</span></i>
     <i>Buxgalteriya balansi <span class="ok">Tayyor</span></i>
    </div>
@@ -246,29 +306,36 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
  </div>
 </section>
 
+<section class="band pains" id="muammolar">
+ <div class="wrap">
+  <h2>Tanish muammolar?</h2>
+  <p class="lead">Har biriga aniq yechimimiz bor.</p>
+  <div class="pain-grid">
+   <article class="pain"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></g></svg></span><h3>Soliqdan jarima va talabnomalar</h3><p><span class="pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hisobotlarni muddatidan oldin tayyorlab topshiramiz.</p></article>
+   <article class="pain"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.5 6-5.5 1.6 0 3 .5 4 1.4"/><path d="m16 15 5 5m0-5-5 5"/></g></svg></span><h3>Buxgalter ishdan ketdi</h3><p><span class="pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hisob to&#x27;xtamaydi: jamoamiz ishni darhol davom ettiradi.</p></article>
+   <article class="pain"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h3l1.5-2 2 4 1-2"/></g></svg></span><h3>Eski hisob chalkash</h3><p><span class="pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hisobni tiklaymiz va kamchiliklarni tuzatamiz.</p></article>
+   <article class="pain"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/><path d="M14 6.5c1.2-1.5 3.8-1.3 4.4.4.6 1.8-1.6 2.3-2.2 3.6M16.2 12.5v.2"/></g></svg></span><h3>Raqamlar tushunarsiz</h3><p><span class="pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Har oy rahbar uchun qisqa va aniq hisobot beramiz.</p></article>
+  </div>
+ </div>
+</section>
+
 <section class="band svc" id="xizmatlar">
  <div class="wrap">
-  <h2>Xizmatlarimiz</h2>
-  <p class="lead">Bir oylik maslahatdan tortib to'liq buxgalteriya autsorsingigacha: korxonangizga kerak bo'lgan qismini tanlaysiz.</p>
+  <h2>Xizmatlar</h2>
+  <p class="lead">Keraklisini tanlang yoki hisobni to&#x27;liq topshiring.</p>
   <div class="grid3">
-   <article class="card">
-    <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="9" y="5" width="34" height="42" rx="5" fill="#3f3a33" stroke="#d9ae52" stroke-width="2"/><path d="M16 17h20M16 25h20M16 33h12" stroke="#d8dadc" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#d9ae52"/><path d="M32.5 36l2.5 2.5 4.5-5" stroke="#231c0d" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-    <h3>Buxgalteriya hisobini yuritish</h3>
-    <p>Korxonangizning kundalik hisobini boshidan oxirigacha o'z zimmamizga olamiz.</p>
-    <ul><li>Birlamchi hujjatlarni rasmiylashtirish va qayd etish</li><li>Bank, kassa va hisob-kitoblar nazorati</li><li>Ish haqi hisoblash va kadrlar hujjatlari</li><li>Ombor, asosiy vositalar va tannarx hisobi</li><li>Oylik boshqaruv hisoboti rahbar uchun</li></ul>
-   </article>
-   <article class="card">
-    <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 20L26 8l18 12" fill="none" stroke="#d9ae52" stroke-width="2.5" stroke-linejoin="round"/><rect x="11" y="20" width="30" height="4" fill="#d9ae52"/><path d="M15 26v14M22 26v14M30 26v14M37 26v14" stroke="#d8dadc" stroke-width="3"/><rect x="9" y="41" width="34" height="5" rx="1.5" fill="#d9ae52"/></svg>
-    <h3>Soliq hisobotlarini topshirish</h3>
-    <p>Barcha soliq va statistika hisobotlarini tayyorlab, soliq organlariga elektron tarzda o'z vaqtida taqdim etamiz.</p>
-    <ul><li>QQS, foyda solig'i va aylanmadan olinadigan soliq</li><li>JShDS va ijtimoiy soliq hisobotlari</li><li>Moliyaviy hisobot (balans, moliyaviy natijalar)</li><li>Soliq tekshiruvlarida hamrohlik va javob xatlari</li><li>Soliq yukini qonuniy optimallashtirish bo'yicha maslahat</li></ul>
-   </article>
-   <article class="card">
-    <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="22" cy="22" r="13" fill="#3f3a33" stroke="#d9ae52" stroke-width="2.5"/><path d="M31.5 31.5L44 44" stroke="#d9ae52" stroke-width="4" stroke-linecap="round"/><path d="M16 26l4-5 4 3 5-7" fill="none" stroke="#d8dadc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h3>Xulosa, tiklash va tuzatish</h3>
-    <p>Hisobingiz tartibsiz qolgan bo'lsa yoki uni mustaqil baholatmoqchi bo'lsangiz, shu yerdan boshlaymiz.</p>
-    <ul><li>Buxgalterlik xulosalari va hisob holati bo'yicha ekspert baho</li><li>Eski davrlar hisobini qayta tiklash</li><li>Hisobotdagi xato va kamchiliklarni aniqlash va tuzatish</li><li>Aniqlangan tafovutlar bo'yicha tuzatuvchi hisobotlar</li><li>Hisobni yangi buxgalterga toza holatda topshirish</li></ul>
-   </article>
+   <article class="card"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="9" y="5" width="34" height="42" rx="5" fill="#3f3a33" stroke="#d9ae52" stroke-width="2"/><path d="M16 17h20M16 25h20M16 33h12" stroke="#d8dadc" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#d9ae52"/><path d="M32.5 36l2.5 2.5 4.5-5" stroke="#231c0d" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><h3>Buxgalteriya hisobi</h3><p>Kundalik hisobni to&#x27;liq yuritamiz.</p><ul><li>Birlamchi hujjatlar</li><li>Bank, kassa va ish haqi</li><li>Oylik boshqaruv hisoboti</li></ul></article>
+   <article class="card"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 20L26 8l18 12" fill="none" stroke="#d9ae52" stroke-width="2.5" stroke-linejoin="round"/><rect x="11" y="20" width="30" height="4" fill="#d9ae52"/><path d="M15 26v14M22 26v14M30 26v14M37 26v14" stroke="#d8dadc" stroke-width="3"/><rect x="9" y="41" width="34" height="5" rx="1.5" fill="#d9ae52"/></svg><h3>Soliq hisobotlari</h3><p>Barcha hisobotlarni o&#x27;z vaqtida topshiramiz.</p><ul><li>QQS, foyda va aylanma solig&#x27;i</li><li>JShDS va ijtimoiy soliq</li><li>Moliyaviy hisobot</li></ul></article>
+   <article class="card"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="22" cy="22" r="13" fill="#3f3a33" stroke="#d9ae52" stroke-width="2.5"/><path d="M31.5 31.5L44 44" stroke="#d9ae52" stroke-width="4" stroke-linecap="round"/><path d="M16 26l4-5 4 3 5-7" fill="none" stroke="#d8dadc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Xulosa va tiklash</h3><p>Hisobni tekshirib, tartibga keltiramiz.</p><ul><li>Buxgalterlik xulosasi</li><li>Eski davrlarni tiklash</li><li>Xatolarni tuzatish</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="band offer" id="taklif">
+ <div class="wrap" id="taklif-blok">
+  <div class="offer-box">
+   <div><h2>Korxonangiz uchun tijorat taklifi</h2><p class="lead">Xizmatlar, shartlar va hamkorlik bosqichlari bitta sahifada.</p></div>
+   <a class="btn pri" href="/taklif/">Taklifni ochish</a>
   </div>
  </div>
 </section>
@@ -276,40 +343,24 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
 <section class="band" id="jarayon">
  <div class="wrap">
   <h2>Qanday ishlaymiz</h2>
-  <p class="lead">Birinchi suhbatdan doimiy xizmatgacha to'rt qadam.</p>
+  <p class="lead">To&#x27;rt qadam.</p>
   <div class="steps">
-   <div class="step"><h3>Bepul suhbat</h3><p>Faoliyat turi, soliq rejimi va hozirgi hisob holatini aniqlaymiz.</p></div>
-   <div class="step"><h3>Hisob tahlili</h3><p>Hujjatlar va oldingi hisobotlarni ko'rib chiqib, kamchiliklar ro'yxatini beramiz.</p></div>
-   <div class="step"><h3>Shartnoma</h3><p>Xizmatlar hajmi, muddatlar, narx va maxfiylik shartlari shartnomada yoziladi.</p></div>
-   <div class="step"><h3>Doimiy hamrohlik</h3><p>Hisobni yuritamiz, hisobotlarni topshiramiz va har oy natijani sizga yuboramiz.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="band who" id="kimlar">
- <div class="wrap">
-  <div>
-   <h2>Kimlar uchun</h2>
-   <p class="lead">Buxgalter yollash qimmat yoki ishonchsiz bo'lgan har qanday korxona uchun.</p>
-   <div class="chips"><span>Yangi ochilgan MChJlar</span><span>Kichik va o'rta biznes</span><span>Savdo va ulgurji korxonalar</span><span>Ishlab chiqarish</span><span>Xizmat ko'rsatish sohasi</span><span>Qurilish tashkilotlari</span><span>Yakka tartibdagi tadbirkorlar</span></div>
-  </div>
-  <div class="why">
-   <div><b>1</b><section><h3>Shtat xarajati yo'q</h3><p>Ish haqi, ish joyi, dastur va ta'til uchun alohida xarajat qilmaysiz.</p></section></div>
-   <div><b>2</b><section><h3>Uzluksiz ish</h3><p>Buxgalter kasal bo'lsa yoki ketsa ham hisob to'xtamaydi.</p></section></div>
-   <div><b>3</b><section><h3>Javobgarlik shartnomada</h3><p>Muddatlar va bizning javobgarligimiz shartnomada aniq belgilanadi.</p></section></div>
-   <div><b>4</b><section><h3>Rahbar uchun tushunarli</h3><p>Har oy oddiy tilda yozilgan qisqa hisobot: nima topshirildi va nimaga e'tibor berish kerak.</p></section></div>
+   <div class="step"><h3>Bepul suhbat</h3><p>Hisobingiz holatini aniqlaymiz.</p></div>
+   <div class="step"><h3>Tahlil</h3><p>Kamchiliklar ro&#x27;yxatini beramiz.</p></div>
+   <div class="step"><h3>Shartnoma</h3><p>Hajm, muddat va narxni yozamiz.</p></div>
+   <div class="step"><h3>Doimiy xizmat</h3><p>Har oy natijani yuboramiz.</p></div>
   </div>
  </div>
 </section>
 
 <section class="band faq" id="savollar">
  <div class="wrap">
-  <h2>Ko'p beriladigan savollar</h2>
-  <details><summary>Xizmat narxi qanday belgilanadi?</summary><p>Narx korxonaning soliq rejimi, oylik operatsiyalar soni va xodimlar soniga qarab belgilanadi. Bepul suhbatdan keyin aniq taklif yuboramiz.</p></details>
-  <details><summary>Hujjatlarni qanday topshiramiz?</summary><p>Hujjatlarni elektron shaklda (skan, rasm, 1C bazasi yoki elektron hujjat aylanishi orqali) yuborasiz. Asl nusxalar korxonangizda qoladi.</p></details>
-  <details><summary>Bir necha yillik hisobni tiklab bera olasizmi?</summary><p>Ha. Avval mavjud hujjatlarni tahlil qilamiz, qaysi davrlarni tiklash kerakligini aniqlaymiz va bosqichma-bosqich reja beramiz.</p></details>
-  <details><summary>Ma'lumotlarimiz xavfsizmi?</summary><p>Barcha ma'lumotlar maxfiy saqlanadi, bu shartnomada alohida band sifatida yoziladi.</p></details>
-  <details><summary>Faqat bir martalik xizmat olsa bo'ladimi?</summary><p>Ha. Buxgalterlik xulosasi, bitta hisobotni tayyorlash yoki kamchiliklarni tuzatish kabi bir martalik ishlarni ham bajaramiz.</p></details>
+  <h2>Savollar</h2>
+  <details><summary>Narx qanday belgilanadi?</summary><p>Soliq rejimi, operatsiyalar va xodimlar soniga qarab. Bepul suhbatdan so&#x27;ng aniq narxni aytamiz.</p></details>
+  <details><summary>Hujjatlarni qanday yuboraman?</summary><p>Elektron shaklda: skan, rasm yoki 1C bazasi. Asl nusxalar sizda qoladi.</p></details>
+  <details><summary>Eski yillar hisobini tiklay olasizmi?</summary><p>Ha. Avval hujjatlarni tahlil qilamiz, so&#x27;ng bosqichma-bosqich tiklaymiz.</p></details>
+  <details><summary>Ma&#x27;lumotlarim xavfsizmi?</summary><p>Ha. Maxfiylik shartnomada alohida band sifatida yoziladi.</p></details>
+  <details><summary>Bir martalik xizmat bormi?</summary><p>Ha: xulosa, bitta hisobot yoki xatolarni tuzatish.</p></details>
  </div>
 </section>
 
@@ -317,7 +368,7 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
  <div class="wrap">
   <div>
    <h2>Bepul maslahat oling</h2>
-   <p class="lead">Arizani to'ldiring, mutaxassisimiz siz bilan bog'lanib, hisob holatingizni bepul ko'rib chiqadi.</p>
+   <p class="lead">Ariza qoldiring, mutaxassisimiz siz bilan bog&#x27;lanadi.</p>
    <div class="cinfo">
     <a href="tel:+998997051092"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3h3l1.5 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"/></svg></span><span><small>Telefon</small>+998 99 705 10 92</span></a>
     <a href="tel:+998973018455"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3h3l1.5 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"/></svg></span><span><small>Telefon</small>+998 97 301 84 55</span></a>
@@ -331,16 +382,15 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
     <label>Telefon<input id="fPhone" name="tel" type="tel" autocomplete="tel" placeholder="+998" required></label>
     <label class="full">Korxona nomi<input id="fCompany" name="company" autocomplete="organization"></label>
     <label class="full">Qaysi xizmat kerak?<select id="fService" name="service">
-     <option>Buxgalteriya hisobini yuritish</option>
-     <option>Soliq hisobotlarini topshirish</option>
+     <option>Buxgalteriya hisobi</option>
+     <option>Soliq hisobotlari</option>
      <option>Buxgalterlik xulosasi</option>
-     <option>Eski hisoblarni tiklash</option>
-     <option>Kamchiliklarni tuzatish</option>
-     <option>Hali bilmayman, maslahat kerak</option>
+     <option>Eski hisobni tiklash</option>
+     <option>Hali bilmayman</option>
     </select></label>
-    <label class="full">Izoh<textarea id="fMsg" name="msg" placeholder="Faoliyat turi, soliq rejimi, xodimlar soni..."></textarea></label>
-    <div class="full"><button class="btn pri" type="submit">Ariza tayyorlash</button> <span id="err" class="note"></span></div>
-    <div class="out full" id="out"><strong>Ariza matni tayyor</strong><pre id="txt"></pre><button class="btn sec" type="button" id="copy">Nusxa olish</button> <a class="btn pri" id="tg" href="https://t.me/activism_trading" target="_blank" rel="noopener">Telegram orqali yuborish</a> <span class="note" id="cm">Matn nusxalanadi, Telegram oynasiga joylab yuboring.</span></div>
+    <label class="full">Izoh<textarea id="fMsg" name="msg" placeholder="Faoliyat turi, soliq rejimi, xodimlar soni"></textarea></label>
+    <div class="full"><button class="btn pri" type="submit">Ariza tayyorlash</button> <span id="err" class="note" role="alert"></span></div>
+    <div class="out full" id="out"><strong>Ariza matni tayyor</strong><pre id="txt"></pre><button class="btn sec" type="button" id="copy">Nusxa olish</button> <a class="btn pri" id="tg" href="https://t.me/activism_trading" target="_blank" rel="noopener">Telegram orqali yuborish</a> <span class="note" id="cm">Matn nusxalanadi. Uni Telegram oynasiga joylab yuboring.</span></div>
    </form>
   </div>
  </div>
@@ -349,33 +399,33 @@ nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{t
 
 <footer>
  <div class="wrap">
-  <a class="brand" href="#top"><img src="mark.webp" alt=""><b>Activism</b> <span>Style</span></a>
-  <span>Buxgalteriya autsorsing, soliq hisobotlari va buxgalterlik xulosalari</span>
+  <a class="brand" href="/#top"><img src="/mark.webp" alt=""><b>Activism</b> <span>Style</span></a>
+  <span>Buxgalteriya autsorsingi, soliq hisobotlari va buxgalterlik xulosalari</span>
   <div class="fcontact"><a href="tel:+998997051092">+998 99 705 10 92</a><a href="tel:+998973018455">+998 97 301 84 55</a></div>
   <div class="social"><a href="https://t.me/activism_trading" target="_blank" rel="noopener" aria-label="Telegram: @activism_trading"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6zM9.9 14.3l-.4 3.9-1.4-4.6 9.6-6.1-7.8 6.8z"/></svg></a><a href="https://www.instagram.com/activism.trading/" target="_blank" rel="noopener" aria-label="Instagram: activism.trading"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 2.9h10A4.1 4.1 0 0 1 21.1 7v10a4.1 4.1 0 0 1-4.1 4.1H7A4.1 4.1 0 0 1 2.9 17V7A4.1 4.1 0 0 1 7 2.9z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></div>
   <span>© 2026 ACTIVISM STYLE</span>
  </div>
 </footer>
 
+<script type="application/json" id="i18n-data">{"form": {"name": "Ismingiz", "phone": "Telefon", "company": "Korxona nomi", "service": "Qaysi xizmat kerak?", "o1": "Buxgalteriya hisobi", "o2": "Soliq hisobotlari", "o3": "Buxgalterlik xulosasi", "o4": "Eski hisobni tiklash", "o5": "Hali bilmayman", "note": "Izoh", "note_ph": "Faoliyat turi, soliq rejimi, xodimlar soni", "submit": "Ariza tayyorlash", "err": "Ism va telefonni kiriting.", "ready": "Ariza matni tayyor", "copy": "Nusxa olish", "send_tg": "Telegram orqali yuborish", "hint": "Matn nusxalanadi. Uni Telegram oynasiga joylab yuboring.", "copied": "Nusxa olindi.", "copy_fail": "Nusxa olinmadi. Matnni belgilab, nusxalang.", "lead_title": "Yangi ariza (ACTIVISM STYLE)", "f_name": "Ism", "f_phone": "Telefon", "f_company": "Korxona", "f_service": "Xizmat", "f_note": "Izoh"}, "chat": {"open": "Yordamchini ochish", "close": "Yopish", "title": "ACTIVISM yordamchisi", "status": "Onlayn", "placeholder": "Savolingizni yozing", "send": "Yuborish", "note": "Hozircha tayyor javoblar asosida ishlaydi. Murakkab savollarga mutaxassis javob beradi.", "greeting": "Assalomu alaykum! Men ACTIVISM STYLE yordamchisiman. Buxgalteriya, soliq yoki narx bo'yicha savolingiz bormi?", "quick": ["Narxlar qancha?", "Qaysi xizmatlar bor?", "Hujjatlarni qanday yuboraman?", "Tijorat taklifi"], "fallback": "Bu savolga mutaxassisimiz aniqroq javob beradi. Telegram'da yozing yoki qo'ng'iroq qiling.", "btn_consult": "Bepul maslahat", "btn_tg": "Telegram'da yozish", "btn_call": "Qo'ng'iroq qilish", "btn_offer": "Taklifni ochish", "btn_services": "Xizmatlarni ko'rish", "a_price": "Narx soliq rejimi, oylik operatsiyalar va xodimlar soniga bog'liq. Bepul suhbatdan so'ng aniq narxni aytamiz.", "a_services": "Uch yo'nalish: buxgalteriya hisobini yuritish, soliq hisobotlarini topshirish, buxgalterlik xulosasi va eski hisobni tiklash.", "a_tax": "QQS, foyda va aylanma solig'i, JShDS, ijtimoiy soliq va moliyaviy hisobotlarni tayyorlab, o'z vaqtida topshiramiz.", "a_restore": "Eski davrlar hisobini tiklaymiz, xatolarni topib tuzatamiz va buxgalterlik xulosasini beramiz. Avval hujjatlarni bepul ko'rib chiqamiz.", "a_docs": "Hujjatlarni elektron shaklda yuborasiz: skan, rasm yoki 1C bazasi. Asl nusxalar sizda qoladi.", "a_security": "Ma'lumotlaringiz maxfiy saqlanadi. Bu shartnomada alohida band sifatida yoziladi.", "a_onetime": "Ha, bir martalik ishlarni ham bajaramiz: buxgalterlik xulosasi, bitta hisobot yoki xatolarni tuzatish.", "a_process": "To'rt qadam: bepul suhbat, hisob tahlili, shartnoma va doimiy xizmat. Boshlash uchun ariza qoldirish kifoya.", "a_offer": "Korxonangiz uchun tijorat taklifini tayyorlab qo'yganmiz: xizmatlar, shartlar va hamkorlik bosqichlari.", "a_contact": "Telefon: +998 99 705 10 92, +998 97 301 84 55. Telegram: @activism_trading. Instagram: activism.trading.", "a_hello": "Assalomu alaykum! Savolingizni yozing yoki pastdagi tugmalardan birini tanlang.", "a_thanks": "Arzimaydi! Yana savolingiz bo'lsa, yozing."}, "lang": "uz", "offer": "/taklif/"}</script>
 <script>
 {
+const T=JSON.parse(document.getElementById('i18n-data').textContent).form;
 const f=document.getElementById('f'),out=document.getElementById('out'),txt=document.getElementById('txt'),err=document.getElementById('err'),cm=document.getElementById('cm');
 const g=i=>document.getElementById(i).value.trim();
 f.addEventListener('submit',e=>{
  e.preventDefault();
- if(!g('fName')||!g('fPhone')){err.textContent='Ism va telefonni kiriting.';return}
+ if(!g('fName')||!g('fPhone')){err.textContent=T.err;return}
  err.textContent='';
- txt.textContent=['Yangi ariza (ACTIVISM STYLE)','Ism: '+g('fName'),'Telefon: '+g('fPhone'),'Korxona: '+(g('fCompany')||'-'),'Xizmat: '+g('fService'),'Izoh: '+(g('fMsg')||'-')].join('\n');
+ txt.textContent=[T.lead_title,T.f_name+': '+g('fName'),T.f_phone+': '+g('fPhone'),T.f_company+': '+(g('fCompany')||'-'),T.f_service+': '+g('fService'),T.f_note+': '+(g('fMsg')||'-')].join('\n');
  out.classList.add('show');
 });
 document.getElementById('tg').addEventListener('click',()=>{navigator.clipboard?.writeText(txt.textContent).catch(()=>{})});
 document.getElementById('copy').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(txt.textContent);cm.textContent='Nusxa olindi.'}
- catch(x){cm.textContent='Nusxa olib bo\'lmadi, matnni belgilab nusxalang.'}
+ try{await navigator.clipboard.writeText(txt.textContent);cm.textContent=T.copied}
+ catch(x){cm.textContent=T.copy_fail}
 });
 }
-</script>
-<script>
 {
 document.addEventListener('pointerdown',e=>{
  const b=e.target.closest('.btn');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -386,17 +436,20 @@ document.addEventListener('pointerdown',e=>{
 const links=[...document.querySelectorAll('nav .links a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}
 }
-</script>
-<script>
 {
-const nav=document.querySelector('nav'),mb=nav.querySelector('.menu-btn');
+const nav=document.querySelector('nav'),mb=nav.querySelector('.menu-btn'),lw=nav.querySelector('.lang'),lb=lw.querySelector('.lang-btn');
 const close=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
-mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+const lclose=()=>{lw.classList.remove('open');lb.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',()=>{lclose();const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+lb.addEventListener('click',()=>{close();const o=lw.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
 nav.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',close));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.addEventListener('click',e=>{if(!nav.contains(e.target))close()});
+lw.querySelectorAll('a').forEach(a=>{if(a.dataset.l===lw.dataset.lang)a.setAttribute('aria-current','true');a.addEventListener('click',()=>{try{localStorage.setItem('as-lang',a.dataset.l)}catch(x){}})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();lclose()}});
+document.addEventListener('click',e=>{if(!nav.contains(e.target))close();if(!lw.contains(e.target))lclose()});
+try{localStorage.setItem('as-lang',lw.dataset.lang)}catch(x){}
 }
 </script>
-<script src="yangi-yil.js" defer></script>
+<script src="/assets/chat.js" defer></script>
+<script src="/yangi-yil.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+name: 3 til tekshiruvi
+on: [push, pull_request]
+jobs:
+  i18n:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Har bir matn uz, ru va en tilida borligini tekshirish
+        run: python3 build.py
+      - name: Sahifalar src/ bilan mos kelishini tekshirish
+        run: git diff --exit-code -- index.html ru/index.html en/index.html
