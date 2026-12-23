@@ -1,0 +1,134 @@
+{
+ "uz": {
+  "path": "/taklif/", "home": "/", "name": "O'zbekcha", "short": "UZ",
+  "title": "Tijoriy taklif | ACTIVISM STYLE",
+  "desc": "Korxonangiz uchun buxgalteriya xizmati taklifi: nimani o'z zimmamizga olamiz va narx nimaga bog'liq.",
+  "langLabel": "Til", "back": "Saytga qaytish",
+  "coverH": "Bu jildga korxonangiz nomini yozing", "coverHk": "Bu jild siz uchun tayyorlandi",
+  "company": "Korxona nomi", "companyPh": "Baraka Savdo MChJ", "plate": "Korxonangiz nomi", "open": "Jildni ochish",
+  "for": "«{k}» uchun taklif", "forEmpty": "Korxonangiz uchun taklif",
+  "h1a": "Buxgalteriya bizda.", "h1b": "Biznes sizda.",
+  "intro": "Hisobni yuritamiz, soliq hisobotlarini topshiramiz, eski xatolarni tuzatamiz.",
+  "nav": ["Muammo", "Xizmat", "Narx", "Boshlash"], "navLabel": "Mundarija",
+  "painH": "Qaysi biri sizga tanish?", "painP": "Bosing, yechimini ko'rasiz.",
+  "pains": [
+   ["Hisobot muddati esdan chiqadi", "Muddatlarni biz kuzatamiz, hisobotlarni biz topshiramiz.", 1],
+   ["Buxgalter ketsa, ish to'xtaydi", "Hisob bir kishiga bog'lanib qolmaydi. Ish davom etadi.", 0],
+   ["Eski hisoblar chalkash", "Kamchiliklar ro'yxatini beramiz, keyin birma-bir tuzatamiz.", 2],
+   ["Raqamlar menga tushunarsiz", "Har oy oddiy tilda yozilgan qisqa hisobot olasiz.", 0]
+  ],
+  "factNum": "1 320 000 so'm", "factH": "Hisobot kechiksa, jarima rahbarga yoziladi",
+  "factP": "Kichik korxona rahbari uchun jarima 3 BHM.",
+  "factN": "MJtK 175-modda, BHM 440 000 so'm. Birinchi marta kechiksangiz, hisobotni 30 kun ichida topshirib, soliqni to'lasangiz, jarima qo'llanmaydi.", "src": "Manba",
+  "scopeH": "Nimani o'z zimmamizga olamiz", "scopeP": "Keraklisini belgilang.",
+  "scope": [
+   ["Hisobni yuritish", "Hujjatlar, bank va kassa, ish haqi, ombor"],
+   ["Soliq hisobotlari", "QQS, foyda solig'i, JShDS, ijtimoiy soliq, balans"],
+   ["Tiklash va tuzatish", "Eski davrlar, xatolar, hisob holatiga xulosa"]
+  ],
+  "priceH": "Narx uch narsaga bog'liq", "priceP": "Belgilang. Suhbatdan keyin aniq narxni yozma yuboramiz.",
+  "factors": [
+   ["Soliq turi", ["QQS va foyda solig'i", "Aylanmadan olinadigan soliq", "Bilmayman"]],
+   ["Xodimlar", ["5 tagacha", "6–20", "20 dan ko'p"]],
+   ["Oylik hujjatlar", ["50 tagacha", "51–200", "200 dan ko'p"]]
+  ],
+  "stepsH": "Shartnomagacha uch qadam",
+  "steps": [["Suhbat", "Faoliyatingiz va hisob holatini aniqlaymiz."], ["Tahlil", "Hujjatlarni ko'rib, kamchiliklar ro'yxatini beramiz."], ["Shartnoma", "Ish hajmi, muddat, narx va maxfiylik yoziladi."]],
+  "signH": "Boshlaymizmi?", "signP": "Muhr bosing, biz siz bilan bog'lanamiz.",
+  "fName": "Ismingiz", "fPhone": "Telefon", "stamp": "Muhr bosish",
+  "legal": "Bu shartnoma emas, faqat suhbatga rozilik.",
+  "errName": "Ismingizni yozing.", "errPhone": "Telefon raqamini to'liq yozing.",
+  "doneH": "Muhr bosildi", "doneP": "Xabar tayyor. Telegram ochilgach, «Yuborish» tugmasini bosing.",
+  "tg": "Telegram orqali yuborish", "copy": "Matndan nusxa olish", "copied": "Nusxa olindi", "copyFail": "Nusxa olinmadi", "call": "Yoki qo'ng'iroq qiling", "print": "PDF qilib saqlash",
+  "msg": {"head": "Tijoriy taklif bo'yicha ariza", "company": "Korxona", "name": "Ism", "phone": "Telefon", "scope": "Xizmatlar", "pain": "Muammo"},
+  "blokH": "Bu jildga korxonangiz nomini yozing", "blokP": "Ichida sizga nimani taklif qilishimiz va narx nimaga bog'liqligi bor.", "blokBtn": "Taklifni ochish"
+ },
+ "ru": {
+  "path": "/ru/taklif/", "home": "/ru/", "name": "Русский", "short": "RU",
+  "title": "Коммерческое предложение | ACTIVISM STYLE",
+  "desc": "Предложение по бухгалтерскому обслуживанию для вашей компании: что мы берём на себя и от чего зависит цена.",
+  "langLabel": "Язык", "back": "Вернуться на сайт",
+  "coverH": "Впишите название своей компании", "coverHk": "Эта папка подготовлена для вас",
+  "company": "Название компании", "companyPh": "ООО Baraka Savdo", "plate": "Ваша компания", "open": "Открыть папку",
+  "for": "Предложение для «{k}»", "forEmpty": "Предложение для вашей компании",
+  "h1a": "Бухгалтерия на нас.", "h1b": "Бизнес за вами.",
+  "intro": "Ведём учёт, сдаём налоговую отчётность, исправляем старые ошибки.",
+  "nav": ["Проблема", "Услуги", "Цена", "Начать"], "navLabel": "Содержание",
+  "painH": "Что из этого вам знакомо?", "painP": "Нажмите, чтобы увидеть решение.",
+  "pains": [
+   ["Сроки отчётов вылетают из головы", "Мы следим за сроками и сами сдаём отчёты.", 1],
+   ["Бухгалтер ушёл, и всё встало", "Учёт не держится на одном человеке. Работа продолжается.", 0],
+   ["В старом учёте путаница", "Составим список недочётов и исправим их один за другим.", 2],
+   ["Мне непонятны эти цифры", "Каждый месяц вы получаете короткий отчёт простым языком.", 0]
+  ],
+  "factNum": "1 320 000 сумов", "factH": "За опоздание с отчётом штрафуют руководителя",
+  "factP": "Для руководителя малого предприятия штраф составляет 3 БРВ.",
+  "factN": "Ст. 175 КоАО, БРВ 440 000 сумов. Если вы опоздали впервые, сдали отчёт в течение 30 дней и уплатили налог, штраф не применяется.", "src": "Источник",
+  "scopeH": "Что мы берём на себя", "scopeP": "Отметьте, что вам нужно.",
+  "scope": [
+   ["Ведение учёта", "Документы, банк и касса, зарплата, склад"],
+   ["Налоговая отчётность", "НДС, налог на прибыль, НДФЛ, социальный налог, баланс"],
+   ["Восстановление и исправление", "Прошлые периоды, ошибки, заключение о состоянии учёта"]
+  ],
+  "priceH": "Цена зависит от трёх вещей", "priceP": "Отметьте свои. После разговора пришлём точную цену в письменном виде.",
+  "factors": [
+   ["Налоговый режим", ["НДС и налог на прибыль", "Налог с оборота", "Не знаю"]],
+   ["Сотрудники", ["До 5", "6–20", "Больше 20"]],
+   ["Документов в месяц", ["До 50", "51–200", "Больше 200"]]
+  ],
+  "stepsH": "Три шага до договора",
+  "steps": [["Разговор", "Выясняем, чем вы занимаетесь и в каком состоянии учёт."], ["Анализ", "Изучаем документы и даём список недочётов."], ["Договор", "Фиксируем объём работ, сроки, цену и конфиденциальность."]],
+  "signH": "Начнём?", "signP": "Поставьте печать, и мы с вами свяжемся.",
+  "fName": "Ваше имя", "fPhone": "Телефон", "stamp": "Поставить печать",
+  "legal": "Это не договор, а только согласие на разговор.",
+  "errName": "Укажите ваше имя.", "errPhone": "Укажите номер телефона полностью.",
+  "doneH": "Печать поставлена", "doneP": "Сообщение готово. Когда откроется Telegram, нажмите «Отправить».",
+  "tg": "Отправить в Telegram", "copy": "Скопировать текст", "copied": "Скопировано", "copyFail": "Не удалось скопировать", "call": "Или позвоните", "print": "Сохранить в PDF",
+  "msg": {"head": "Заявка по коммерческому предложению", "company": "Компания", "name": "Имя", "phone": "Телефон", "scope": "Услуги", "pain": "Проблема"},
+  "blokH": "Впишите название своей компании", "blokP": "Внутри то, что мы можем вам предложить, и от чего зависит цена.", "blokBtn": "Открыть предложение"
+ },
+ "en": {
+  "path": "/en/taklif/", "home": "/en/", "name": "English", "short": "EN",
+  "title": "Business proposal | ACTIVISM STYLE",
+  "desc": "An accounting proposal for your company: what we take on and what the price depends on.",
+  "langLabel": "Language", "back": "Back to the site",
+  "coverH": "Put your company's name on this folder", "coverHk": "This folder was prepared for you",
+  "company": "Company name", "companyPh": "Baraka Savdo LLC", "plate": "Your company", "open": "Open the folder",
+  "for": "A proposal for {k}", "forEmpty": "A proposal for your company",
+  "h1a": "We keep the books.", "h1b": "You run the business.",
+  "intro": "We do your accounting, file your tax reports and fix old mistakes.",
+  "nav": ["Problem", "Services", "Price", "Start"], "navLabel": "Contents",
+  "painH": "Which of these sounds familiar?", "painP": "Tap one to see the solution.",
+  "pains": [
+   ["I lose track of filing deadlines", "We watch the deadlines and file the reports ourselves.", 1],
+   ["If the accountant leaves, work stops", "Your books don't depend on one person. Work carries on.", 0],
+   ["Our old records are a mess", "We list what is wrong, then fix it item by item.", 2],
+   ["I can't make sense of the numbers", "Every month you get a short report in plain language.", 0]
+  ],
+  "factNum": "1,320,000 UZS", "factH": "When a report is late, the director is fined",
+  "factP": "For the head of a small enterprise, the fine is 3 BCV.",
+  "factN": "Article 175 of the Administrative Liability Code; the base calculation value (BCV) is 440,000 UZS. No fine applies if it is your first time, you file within 30 days and the tax is paid.", "src": "Source",
+  "scopeH": "What we take on", "scopeP": "Select what you need.",
+  "scope": [
+   ["Bookkeeping", "Documents, bank and cash, payroll, inventory"],
+   ["Tax reporting", "VAT, profit tax, personal income tax, social tax, balance sheet"],
+   ["Recovery and correction", "Past periods, errors, a review of your accounts"]
+  ],
+  "priceH": "The price depends on three things", "priceP": "Select yours. After we talk, we send you an exact price in writing.",
+  "factors": [
+   ["Tax regime", ["VAT and profit tax", "Turnover tax", "Not sure"]],
+   ["Employees", ["Up to 5", "6–20", "More than 20"]],
+   ["Documents per month", ["Up to 50", "51–200", "More than 200"]]
+  ],
+  "stepsH": "Three steps to a contract",
+  "steps": [["Conversation", "We learn what you do and what state your books are in."], ["Review", "We go through your documents and list what needs fixing."], ["Contract", "It sets out the scope, deadlines, price and confidentiality."]],
+  "signH": "Shall we start?", "signP": "Stamp the page and we will contact you.",
+  "fName": "Your name", "fPhone": "Phone", "stamp": "Stamp it",
+  "legal": "This is not a contract, only your consent to a conversation.",
+  "errName": "Enter your name.", "errPhone": "Enter your full phone number.",
+  "doneH": "Stamped", "doneP": "Your message is ready. When Telegram opens, press Send.",
+  "tg": "Send on Telegram", "copy": "Copy the text", "copied": "Copied", "copyFail": "Couldn't copy", "call": "Or call us", "print": "Save as PDF",
+  "msg": {"head": "Request from the business proposal", "company": "Company", "name": "Name", "phone": "Phone", "scope": "Services", "pain": "Problem"},
+  "blokH": "Put your company's name on this folder", "blokP": "Inside: what we can offer you, and what the price depends on.", "blokBtn": "Open the proposal"
+ }
+}
