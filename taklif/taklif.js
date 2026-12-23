@@ -64,6 +64,14 @@ $('sign').addEventListener('submit',e=>{
  seal();document.querySelector('.paper').classList.add('hit');
  setTimeout(()=>{$('sign').style.display='none';$('done').hidden=false;$('doneH').focus({preventScroll:true})},calm?0:650);
 });
+/* Qorbobocha faqat qishki bayramda: 1-dekabrdan 14-yanvargacha */
+const now=new Date();if(!(now.getMonth()===11||now.getMonth()===0&&now.getDate()<15))$('press').classList.add('noqish');
+/* Telegramdan qaytganda xabar yuborilganini so'raymiz: buni sahifaning o'zi bila olmaydi */
+let opened=false;
+$('tg').addEventListener('click',()=>{opened=true});
+const back=()=>{if(!opened||document.hidden)return;$('bubble').textContent=M.nudge2;$('sent').hidden=false};
+document.addEventListener('visibilitychange',back);addEventListener('focus',back);
+$('sent').addEventListener('click',()=>{opened=false;$('press').hidden=true;$('press').nextElementSibling.style.display='none';$('doneH').textContent=M.thanksH;$('doneP').textContent=M.thanksP;$('doneH').focus({preventScroll:true})});
 $('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);b.textContent=M.copied}catch{b.textContent=M.copyFail}});
 $('print').addEventListener('click',()=>print());
 }

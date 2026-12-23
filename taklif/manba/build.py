@@ -28,7 +28,7 @@ def page(lang):
     fac = ''.join(f'<fieldset><legend>{e(h)}</legend><div class="chips">' + ''.join(f'<label><input type="radio" name="f{i}" value="{e(o)}"><span>{e(o)}</span></label>' for o in os) + '</div></fieldset>' for i, (h, os) in enumerate(t['factors']))
     steps = ''.join(f'<li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t['steps'])
     tel = ''.join(f'<a href="tel:{a}">{b}</a>' for a, b in PHONES)
-    js = {k: t[k] for k in ('for', 'forEmpty', 'plate', 'coverHk', 'errName', 'errPhone', 'copied', 'copyFail', 'msg')}
+    js = {k: t[k] for k in ('for', 'forEmpty', 'plate', 'coverHk', 'errName', 'errPhone', 'copied', 'copyFail', 'nudge2', 'thanksH', 'thanksP', 'msg')}
     js['factors'] = [f[0] for f in t['factors']]
     data = json.dumps(js, ensure_ascii=False).replace('<', '\\u003c')
     return f'''<!DOCTYPE html>
@@ -124,9 +124,20 @@ def page(lang):
     </form>
     <div class="done" id="done" hidden>
      <h3 tabindex="-1" id="doneH">{x('doneH')}</h3>
-     <p>{x('doneP')}</p>
-     <a class="btn" id="tg" href="https://t.me/activism_trading" target="_blank" rel="noopener">{x('tg')}</a>
-     <button class="link" type="button" id="copy">{x('copy')}</button>
+     <p id="doneP">{x('doneP')}</p>
+     <div class="press" id="press">
+      <p class="bubble" id="bubble" role="status">{x('nudge')}</p>
+      <svg class="santa" viewBox="0 0 96 104" aria-hidden="true">
+       <g class="sbody"><path d="M36 92c-2-26 6-44 24-44s27 18 25 44z" fill="#c9252d"/><path d="M36 78h49v8H36z" fill="#211c17"/><rect x="54" y="76" width="13" height="12" rx="2" fill="none" stroke="#f3d58a" stroke-width="3"/>
+        <path d="M79 60c8 6 9 16 3 24" fill="none" stroke="#a91d25" stroke-width="10" stroke-linecap="round"/><circle cx="80" cy="85" r="6" fill="#211c17"/>
+        <g class="shead"><circle cx="58" cy="38" r="15" fill="#f1c4a0"/><path d="M41 38c0 18 7 27 17 27s18-9 18-27c-5 5-10 6-18 6s-12-1-17-6z" fill="#fbf8f1"/><path d="M48 46c4-4 7-3 9-1 2-2 6-3 10 1-4 3-7 2-10 0-2 2-6 3-9 0z" fill="#e4dccb"/><circle cx="52" cy="36" r="2" fill="#211c17"/><circle cx="63" cy="36" r="2" fill="#211c17"/><circle cx="57" cy="41" r="3" fill="#dd8a76"/>
+         <path d="M41 30C44 10 62 4 76 14c8 6 11 14 10 22-4-6-8-9-12-9z" fill="#c9252d"/><circle cx="86" cy="38" r="5.5" fill="#fbf8f1"/><rect x="38" y="25" width="40" height="8" rx="4" fill="#fbf8f1"/></g></g>
+       <g fill="#c9252d"><rect x="40" y="84" width="17" height="11" rx="5"/><rect x="64" y="84" width="17" height="11" rx="5"/></g><path d="M40 91h17v13h-9c-5 0-8-3-8-7zM64 91h17v13h-9c-5 0-8-3-8-7z" fill="#211c17"/>
+       <g class="sarm"><path d="M42 60C34 62 26 68 20 78" fill="none" stroke="#c9252d" stroke-width="11" stroke-linecap="round"/><path d="M15 76l10 6" stroke="#fbf8f1" stroke-width="6" stroke-linecap="round"/><circle cx="16" cy="86" r="7" fill="#211c17"/></g>
+      </svg>
+      <a class="btn" id="tg" href="https://t.me/activism_trading" target="_blank" rel="noopener">{x('tg')}</a>
+     </div>
+     <div class="after"><button class="btn line" type="button" id="sent" hidden>{x('sent')}</button><button class="link" type="button" id="copy">{x('copy')}</button></div>
     </div>
     <div class="seal" id="seal" aria-hidden="true"></div>
    </div>
