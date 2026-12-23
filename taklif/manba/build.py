@@ -48,7 +48,7 @@ def page(lang):
 <link rel="preload" as="image" href="/taklif/jild.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Forum&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+SC:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/taklif/taklif.css?v={ver('taklif.css')}">
 <script>document.documentElement.classList.add('js');if(location.hash.length>1&&location.hash!=='#och')document.documentElement.classList.add('open')</script>
 </head>

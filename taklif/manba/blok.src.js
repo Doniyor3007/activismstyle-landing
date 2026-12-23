@@ -12,11 +12,11 @@ if(box){
 .tkb-f:hover .tkb-c,.tkb:focus-within .tkb-c{transform:rotateY(-24deg)}
 .tkb-c img{display:block;width:100%;height:100%;border-radius:4px}
 .tkb-n{position:absolute;left:26%;right:19%;top:68.4%;height:11.8%;display:grid;place-items:center;overflow:hidden}
-.tkb-n span{white-space:nowrap;font:700 6.2cqi/1.2 Cinzel,Forum,serif;color:#3b270a;text-shadow:0 1px 0 rgba(255,240,205,.65),0 -1px 1px rgba(40,22,0,.5)}
+.tkb-n span{white-space:nowrap;font:700 6.2cqi/1.2 Cinzel,'Cormorant SC',serif;color:#3b270a;text-shadow:0 1px 0 rgba(255,240,205,.65),0 -1px 1px rgba(40,22,0,.5)}
 .tkb-n .ph{opacity:.42}
 .tkb form{all:unset;display:grid;gap:22px}
-.tkb h2{font-family:Cinzel,Forum,Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0;text-wrap:balance}
-.tkb:lang(ru) h2{font-family:Forum,Cinzel,Georgia,serif}
+.tkb h2{font-family:Cinzel,'Cormorant SC',Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0;text-wrap:balance}
+.tkb:lang(ru) h2{font-family:'Cormorant SC',Cinzel,Georgia,serif}
 .tkb p{margin:0;font-size:17px;line-height:1.65;color:#c4bcae}
 .tkb label{display:grid;gap:8px;font-size:14px;font-weight:600;color:#c4bcae}
 .tkb input{width:100%;box-sizing:border-box;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid #7a7060;background:#211e1a;color:#f3efe7;font:500 16px Montserrat,sans-serif}
