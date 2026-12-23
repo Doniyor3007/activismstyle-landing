@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Tijoriy taklif sahifalari: matn.json dan /taklif/, /ru/taklif/, /en/taklif/ va blok.js yasaydi.
+Ishga tushirish: python3 taklif/manba/build.py"""
+import json, hashlib
+from html import escape as e
+from pathlib import Path
+SRC = Path(__file__).parent
+ROOT = SRC.parent.parent
+T = json.loads((SRC / 'matn.json').read_text('utf-8'))
+SITE = 'https://activismstyle.uz'
+FACT = 'https://buxgalter.uz/ru/publish/doc/text198988_kogda_mogut_oshtrafovat_pri_nesvoevremennom_predstavlenii_nalogovoy_otchetnosti'
+PHONES = [('+998997051092', '+998 99 705 10 92'), ('+998973018455', '+998 97 301 84 55')]
+keys = {l: set(t) for l, t in T.items()}
+assert len({frozenset(k) for k in keys.values()}) == 1, 'matn.json: tillarda kalitlar bir xil emas'
+
+def ver(name):
+    return hashlib.sha1((ROOT / 'taklif' / name).read_bytes()).hexdigest()[:8]
+
+def page(lang):
+    t = T[lang]
+    x = lambda k: e(t[k])
+    langs = ''.join(f'<a href="{v["path"]}" lang="{l}" hreflang="{l}" aria-label="{e(v["name"])}"{" aria-current=true" if l == lang else ""}>{v["short"]}</a>' for l, v in T.items())
+    alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{v["path"]}">' for l, v in T.items())
+    ids = ['muammo', 'xizmat', 'narx', 'boshlash']
+    nav = ''.join(f'<a href="#{i}">{e(n)}</a>' for i, n in zip(ids, t['nav']))
+    pains = ''.join(f'<li><button type="button" class="pain" aria-expanded="false" aria-controls="y{i}" data-scope="{s}"><span class="q">{e(q)}</span><span class="pm" aria-hidden="true"></span></button><div class="sol" id="y{i}"><p>{e(a)}</p></div></li>' for i, (q, a, s) in enumerate(t['pains']))
+    scope = ''.join(f'<label class="row"><input type="checkbox" name="scope" value="{e(h)}"><span class="box" aria-hidden="true"></span><span><b>{e(h)}</b><small>{e(d)}</small></span></label>' for h, d in t['scope'])
+    fac = ''.join(f'<fieldset><legend>{e(h)}</legend><div class="chips">' + ''.join(f'<label><input type="radio" name="f{i}" value="{e(o)}"><span>{e(o)}</span></label>' for o in os) + '</div></fieldset>' for i, (h, os) in enumerate(t['factors']))
+    steps = ''.join(f'<li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t['steps'])
+    tel = ''.join(f'<a href="tel:{a}">{b}</a>' for a, b in PHONES)
+    js = {k: t[k] for k in ('for', 'forEmpty', 'plate', 'coverHk', 'errName', 'errPhone', 'copied', 'copyFail', 'msg')}
+    js['factors'] = [f[0] for f in t['factors']]
+    data = json.dumps(js, ensure_ascii=False).replace('<', '\\u003c')
+    return f'''<!DOCTYPE html>
+<!-- Bu fayl taklif/manba/build.py bilan yasalgan. Matnni taklif/manba/matn.json da o'zgartiring. -->
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{x('title')}</title>
+<meta name="description" content="{x('desc')}">
+<meta name="theme-color" content="#1a1815">
+<link rel="canonical" href="{SITE}{t['path']}">{alt}
+<link rel="icon" href="/mark.webp">
+<meta property="og:title" content="{x('title')}">
+<meta property="og:description" content="{x('desc')}">
+<meta property="og:image" content="{SITE}/taklif/jild-og.jpg">
+<link rel="preload" as="image" href="/taklif/jild.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Forum&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/taklif/taklif.css?v={ver('taklif.css')}">
+<script>document.documentElement.classList.add('js');if(location.hash.length>1&&location.hash!=='#och')document.documentElement.classList.add('open')</script>
+</head>
+<body>
+<header class="top">
+ <a class="home" href="{t['home']}" aria-label="ACTIVISM STYLE. {x('back')}"><img src="/mark.webp" alt="" width="38" height="32"><span><b>Activism</b> Style</span></a>
+ <nav class="langs" aria-label="{x('langLabel')}">{langs}</nav>
+</header>
+
+<section class="stage" id="stage">
+ <div class="folder" id="folder">
+  <div class="inner" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="cover"><img src="/taklif/jild.webp" alt="" width="900" height="1200"><div class="plate" aria-hidden="true"><span id="plate">{x('plate')}</span></div><div class="lining"></div></div>
+ </div>
+ <form class="ask" id="ask">
+  <h2 id="askH">{x('coverH')}</h2>
+  <label class="fld" id="askF"><span>{x('company')}</span><input id="k" name="k" maxlength="32" autocomplete="organization" placeholder="{x('companyPh')}"></label>
+  <button class="btn" type="submit">{x('open')}</button>
+ </form>
+</section>
+
+<main class="doc" id="doc">
+ <aside class="side">
+  <p class="sideplate"><span class="kname">{x('plate')}</span></p>
+  <nav class="toc" aria-label="{x('navLabel')}">{nav}</nav>
+  <div class="tel">{tel}</div>
+ </aside>
+ <article class="paper">
+  <section class="intro" id="kirish">
+   <p class="for" id="for">{x('forEmpty')}</p>
+   <h1 tabindex="-1" id="h1">{x('h1a')}<br>{x('h1b')}</h1>
+   <p class="lead">{x('intro')}</p>
+  </section>
+
+  <section id="muammo">
+   <h2>{x('painH')}</h2>
+   <p class="hint">{x('painP')}</p>
+   <ul class="pains">{pains}</ul>
+   <div class="fact">
+    <p class="num">{x('factNum')}</p>
+    <div><h3>{x('factH')}</h3><p>{x('factP')}</p></div>
+    <p class="small">{x('factN')} <a href="{FACT}" target="_blank" rel="noopener">{x('src')}: buxgalter.uz</a></p>
+   </div>
+  </section>
+
+  <section id="xizmat">
+   <h2>{x('scopeH')}</h2>
+   <p class="hint">{x('scopeP')}</p>
+   <div class="rows">{scope}</div>
+  </section>
+
+  <section id="narx">
+   <h2>{x('priceH')}</h2>
+   <p class="hint">{x('priceP')}</p>
+   {fac}
+  </section>
+
+  <section id="qadam">
+   <h2>{x('stepsH')}</h2>
+   <ol class="steps">{steps}</ol>
+  </section>
+
+  <section class="sign" id="boshlash">
+   <h2>{x('signH')}</h2>
+   <p class="hint">{x('signP')}</p>
+   <div class="signgrid">
+    <form id="sign" novalidate>
+     <label class="fld"><span>{x('fName')}</span><input id="fn" name="name" autocomplete="name" aria-describedby="err"></label>
+     <label class="fld"><span>{x('fPhone')}</span><input id="fp" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998" aria-describedby="err"></label>
+     <p class="err" id="err" role="alert"></p>
+     <button class="btn" type="submit">{x('stamp')}</button>
+     <p class="small">{x('legal')}</p>
+    </form>
+    <div class="done" id="done" hidden>
+     <h3 tabindex="-1" id="doneH">{x('doneH')}</h3>
+     <p>{x('doneP')}</p>
+     <a class="btn" id="tg" href="https://t.me/activism_trading" target="_blank" rel="noopener">{x('tg')}</a>
+     <button class="link" type="button" id="copy">{x('copy')}</button>
+    </div>
+    <div class="seal" id="seal" aria-hidden="true"></div>
+   </div>
+   <div class="alt"><span>{x('call')}</span>{tel}<button class="link" type="button" id="print">{x('print')}</button></div>
+  </section>
+ </article>
+</main>
+<script type="application/json" id="matn">{data}</script>
+<script src="/taklif/taklif.js?v={ver('taklif.js')}" defer></script>
+</body>
+</html>
+'''
+
+for lang, t in T.items():
+    out = ROOT / t['path'].strip('/') / 'index.html'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page(lang), 'utf-8')
+    print(out.relative_to(ROOT))
+strings = {l: {k: t[k] for k in ('path', 'blokH', 'blokP', 'blokBtn', 'company', 'companyPh', 'plate')} for l, t in T.items()}
+(ROOT / 'taklif/blok.js').write_text((SRC / 'blok.src.js').read_text('utf-8').replace('/*MATN*/{}', json.dumps(strings)), 'utf-8')
+print('taklif/blok.js')
