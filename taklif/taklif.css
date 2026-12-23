@@ -151,6 +151,26 @@ legend{padding:0;font-weight:600;margin-bottom:14px}
 .alt a{display:inline-flex;align-items:center;min-height:44px;color:var(--pink);font-weight:600;text-decoration:none}
 .alt .link{margin-left:auto}
 
+/* Qorbobocha tugmani bosib, mijozga eslatadi */
+.press{position:relative;width:min(100%,340px);padding-top:104px}
+.press .btn{width:100%}
+.santa{position:absolute;right:14px;top:9px;width:96px;height:104px;z-index:1;overflow:visible;pointer-events:none}
+.bubble{position:absolute;left:0;right:112px;top:4px;height:72px;display:flex;align-items:center;justify-content:center;padding:8px 14px;background:#fff;border:1px solid var(--pline);border-radius:16px;font-weight:600;font-size:15px;line-height:1.3;text-align:center}
+.bubble::after{content:"";position:absolute;right:-7px;bottom:18px;width:12px;height:12px;background:inherit;border:solid var(--pline);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.sarm{transform-origin:42px 60px;animation:tap 2.4s infinite}
+.shead{transform-origin:58px 60px;animation:nod 2.4s infinite}
+.press .btn{animation:pressed 2.4s infinite}
+@keyframes tap{0%,30%,58%,86%,100%{transform:rotate(34deg)}40%,68%{transform:rotate(-13deg)}44%,72%{transform:rotate(-9deg)}}
+@keyframes nod{0%,30%,58%,86%,100%{transform:none}42%,70%{transform:rotate(-7deg)}}
+@keyframes pressed{0%,38%,50%,66%,78%,100%{transform:none;box-shadow:0 0 0 0 rgba(150,105,20,.5)}42%,70%{transform:translateY(3px) scale(.985);box-shadow:0 0 0 7px rgba(217,174,82,.28)}}
+.press .btn:hover,.press .btn:focus-visible{animation-play-state:paused}
+.press.noqish .santa{display:none}
+.press.noqish .bubble{right:0;height:52px;top:36px}
+.press.noqish .bubble::after{right:auto;left:calc(50% - 6px);bottom:-7px;transform:rotate(135deg)}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.btn.line{background:none;border:2px solid var(--bronze);color:var(--pink)}
+.btn[hidden]{display:none}
+
 @media(max-width:940px){
  .doc{grid-template-columns:minmax(0,1fr);margin:0 10px 40px;padding:10px;background:#2a2621}
  .side{display:none}
@@ -161,7 +181,8 @@ legend{padding:0;font-weight:600;margin-bottom:14px}
  .signgrid{grid-template-columns:minmax(0,1fr);gap:32px}
  .signgrid .btn{justify-self:stretch}
  .seal{width:200px;height:200px;justify-self:center}
- .done{order:0}.alt .link{margin-left:0}
+ .press{width:100%}
+ .done{order:0;justify-items:stretch}.alt .link{margin-left:0}
  .home{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
