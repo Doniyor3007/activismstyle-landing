@@ -41,6 +41,7 @@ async function lead(req, env, origin) {
   if (b.website) return json({ ok: true }, 200, origin); // odamga ko'rinmaydigan maydon: faqat spam-botlar to'ldiradi
   const s = (k, max) => String(b[k] ?? '').trim().slice(0, max);
   const name = s('name', 100), phone = s('phone', 40), company = s('company', 100), interest = s('interest', 300), message = s('message', 1500);
+  if (!/\p{L}/u.test(company) || !interest) return json({ error: 'fields' }, 400, origin); // bo'sh ariza guruhga tushmaydi
   if (name.length < 2 || phone.replace(/\D/g, '').length < 9) return json({ error: 'fields' }, 400, origin);
   const text = [
     `🟡 <b>${esc(company || 'Yangi taklif')}</b>`, '',

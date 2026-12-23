@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+SC:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/taklif/taklif.css?v=a1fef49d">
-<script>document.documentElement.classList.add('js');if(location.hash.length>1&&location.hash!=='#och')document.documentElement.classList.add('open')</script>
+<link rel="stylesheet" href="/taklif/taklif.css?v=56e41339">
+<script>document.documentElement.classList.add('js');if(location.hash.length>1&&location.hash!=='#och'&&/\p{L}/u.test(new URLSearchParams(location.search).get('k')||''))document.documentElement.classList.add('open')</script>
 </head>
 <body>
 <header class="top">
@@ -30,9 +30,9 @@
   <div class="inner" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cover"><img src="/taklif/jild.webp" alt="" width="900" height="1200"><div class="plate" aria-hidden="true"><span id="plate">Korxonangiz nomi</span></div><div class="lining"></div></div>
  </div>
- <form class="ask" id="ask">
+ <form class="ask" id="ask" novalidate>
   <h2 id="askH">Bu jildga korxonangiz nomini yozing</h2>
-  <label class="fld" id="askF"><span>Korxona nomi</span><input id="k" name="k" maxlength="32" autocomplete="organization" placeholder="Baraka Savdo MChJ"></label>
+  <label class="fld" id="askF"><span>Korxona nomi</span><input id="k" name="k" maxlength="32" autocomplete="organization" placeholder="Baraka Savdo MChJ" aria-required="true" aria-describedby="errK"><em class="err" id="errK" role="alert"></em></label>
   <button class="btn" type="submit">Jildni ochish</button>
  </form>
 </section>
@@ -83,9 +83,9 @@
    <p class="hint">Muhr bosing, biz siz bilan bog&#x27;lanamiz.</p>
    <div class="signgrid">
     <form id="sign" novalidate>
-     <label class="fld"><span>Ismingiz</span><input id="fn" name="name" autocomplete="name" aria-describedby="err"></label>
-     <label class="fld"><span>Telefon</span><input id="fp" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998" aria-describedby="err"></label>
-     <p class="err" id="err" role="alert"></p>
+     <fieldset class="need" id="need" aria-describedby="errS"><legend>Sizga nima kerak? <small>Kamida bittasini tanlang.</small></legend><div class="chips"><label><input type="checkbox" name="need" value="Hisobni yuritish"><span>Hisobni yuritish</span></label><label><input type="checkbox" name="need" value="Soliq hisobotlari"><span>Soliq hisobotlari</span></label><label><input type="checkbox" name="need" value="Tiklash va tuzatish"><span>Tiklash va tuzatish</span></label><label><input type="checkbox" name="need" value="Hali bilmayman, maslahat kerak"><span>Hali bilmayman, maslahat kerak</span></label></div><em class="err" id="errS" role="alert"></em></fieldset>
+     <label class="fld"><span>Ismingiz</span><input id="fn" name="name" autocomplete="name" aria-required="true" aria-describedby="errN"><em class="err" id="errN" role="alert"></em></label>
+     <label class="fld"><span>Telefon</span><input id="fp" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" aria-required="true" aria-describedby="errP"><em class="err" id="errP" role="alert"></em></label>
      <button class="btn" type="submit">Muhr bosish</button>
      <p class="small">Bu shartnoma emas, faqat suhbatga rozilik.</p>
     </form>
@@ -112,7 +112,7 @@
   </section>
  </article>
 </main>
-<script type="application/json" id="matn">{"for": "«{k}» uchun taklif", "forEmpty": "Korxonangiz uchun taklif", "plate": "Korxonangiz nomi", "coverHk": "Bu jild siz uchun tayyorlandi", "errName": "Ismingizni yozing.", "errPhone": "Telefon raqamini to'liq yozing.", "copied": "Nusxa olindi", "copyFail": "Nusxa olinmadi", "nudge2": "Telegramda ham «Yuborish»ni bosdingizmi?", "gotP": "Ma'lumotingiz bizga yetib keldi. Tez orada bog'lanamiz.", "thanksH": "Rahmat!", "thanksP": "Tez orada siz bilan bog'lanamiz.", "msg": {"head": "Tijoriy taklif bo'yicha ariza", "company": "Korxona", "name": "Ism", "phone": "Telefon", "scope": "Xizmatlar", "pain": "Muammo"}, "factors": ["Soliq turi", "Xodimlar", "Oylik hujjatlar"], "api": "", "uz": {"pains": ["Hisobot muddati esdan chiqadi", "Buxgalter ketsa, ish to'xtaydi", "Eski hisoblar chalkash", "Raqamlar menga tushunarsiz"], "scope": ["Hisobni yuritish", "Soliq hisobotlari", "Tiklash va tuzatish"], "factors": [["Soliq turi", ["QQS va foyda solig'i", "Aylanmadan olinadigan soliq", "Bilmayman"]], ["Xodimlar", ["5 tagacha", "6–20", "20 dan ko'p"]], ["Oylik hujjatlar", ["50 tagacha", "51–200", "200 dan ko'p"]]]}}</script>
-<script src="/taklif/taklif.js?v=a30aad87" defer></script>
+<script type="application/json" id="matn">{"for": "«{k}» uchun taklif", "forEmpty": "Korxonangiz uchun taklif", "plate": "Korxonangiz nomi", "coverHk": "Bu jild siz uchun tayyorlandi", "errName": "Ismingizni yozing.", "errPhone": "Raqamni to'liq yozing, masalan: +998 90 123 45 67.", "errCompany": "Korxona nomini yozish majburiy.", "errNeed": "Suhbatga tayyorlanishimiz uchun kamida bittasini tanlang.", "copied": "Nusxa olindi", "copyFail": "Nusxa olinmadi", "nudge2": "Telegramda ham «Yuborish»ni bosdingizmi?", "gotP": "Ma'lumotingiz bizga yetib keldi. Tez orada bog'lanamiz.", "thanksH": "Rahmat!", "thanksP": "Tez orada siz bilan bog'lanamiz.", "msg": {"head": "Tijoriy taklif bo'yicha ariza", "company": "Korxona", "name": "Ism", "phone": "Telefon", "scope": "Xizmatlar", "pain": "Muammo"}, "factors": ["Soliq turi", "Xodimlar", "Oylik hujjatlar"], "api": "", "uz": {"pains": ["Hisobot muddati esdan chiqadi", "Buxgalter ketsa, ish to'xtaydi", "Eski hisoblar chalkash", "Raqamlar menga tushunarsiz"], "scope": ["Hisobni yuritish", "Soliq hisobotlari", "Tiklash va tuzatish", "Hali bilmayman, maslahat kerak"], "factors": [["Soliq turi", ["QQS va foyda solig'i", "Aylanmadan olinadigan soliq", "Bilmayman"]], ["Xodimlar", ["5 tagacha", "6–20", "20 dan ko'p"]], ["Oylik hujjatlar", ["50 tagacha", "51–200", "200 dan ko'p"]]]}}</script>
+<script src="/taklif/taklif.js?v=6572846e" defer></script>
 </body>
 </html>

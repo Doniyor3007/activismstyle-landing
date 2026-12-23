@@ -3,7 +3,10 @@ const $=i=>document.getElementById(i),root=document.documentElement,M=JSON.parse
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clean=s=>(s||'').replace(/[<>{}\\/@]/g,'').replace(/\s+/g,' ').trim().slice(0,32);
 const plate=$('plate'),input=$('k'),stage=$('stage');
+const named=s=>/\p{L}/u.test(s)&&s.length>1; /* nomda kamida bitta harf bo'lsin */
+const err=(id,el,t)=>{$(id).textContent=t;t?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid')};
 let company=clean(new URLSearchParams(location.search).get('k'));
+if(!named(company))company='';
 
 /* nom lavhaga sig'masa, harflar kichrayadi */
 const fit=()=>{plate.style.fontSize='';const w=plate.parentElement.clientWidth,s=plate.scrollWidth;if(w&&s>w)plate.style.fontSize=parseFloat(getComputedStyle(plate).fontSize)*w/s*.98+'px'};
@@ -16,25 +19,33 @@ const show=()=>{
  document.querySelectorAll('.langs a').forEach(a=>{a.href=a.pathname+q+(root.classList.contains('open')?'#kirish':'')});
 };
 if(company){input.value=company;$('askF').hidden=true;$('askF').style.display='none';$('askH').textContent=M.coverHk}
-input.addEventListener('input',()=>{company=clean(input.value);show()});
+input.addEventListener('input',()=>{company=clean(input.value);if(named(company))err('errK',input,'');show()});
 document.fonts?.ready.then(fit);addEventListener('resize',fit);
 
 const openFolder=()=>{
  if(stage.classList.contains('go'))return;
+ if(!named(company)){err('errK',input,M.errCompany);return input.focus()}
  const u=new URL(location);company?u.searchParams.set('k',company):u.searchParams.delete('k');u.hash='kirish';
  const done=()=>{root.classList.add('open');history.pushState(null,'',u);show();scrollTo(0,0);$('h1').focus({preventScroll:true})};
  if(calm)return done();
  stage.classList.add('go');setTimeout(()=>stage.classList.add('out'),1150);setTimeout(done,1420);
 };
 $('ask').addEventListener('submit',e=>{e.preventDefault();openFolder()});
-addEventListener('popstate',()=>{const o=location.hash.length>1&&location.hash!=='#och';root.classList.toggle('open',o);if(!o)stage.classList.remove('go','out');show()});
+$('folder').addEventListener('click',openFolder);
+addEventListener('popstate',()=>{const o=location.hash.length>1&&location.hash!=='#och'&&named(company);root.classList.toggle('open',o);if(!o)stage.classList.remove('go','out');show()});
 show();
 /* bosh sahifadagi blokdan kelganda jild o'zi ochiladi */
 if(location.hash==='#och')setTimeout(openFolder,calm?0:900);
 
+/* Xizmat ikki joyda tanlanadi: ro'yxatda va muhr yonida. Ikkalasi doim bir xil. */
+const scope=[...document.getElementsByName('scope')],need=[...document.getElementsByName('need')];
+const chosen=()=>need.filter(i=>i.checked);
+const sync=(from,to)=>{from.forEach((c,i)=>{if(to[i])to[i].checked=c.checked});if(chosen().length){$('errS').textContent='';$('need').classList.remove('bad')}};
+scope.forEach(c=>c.addEventListener('change',()=>sync(scope,need)));need.forEach(c=>c.addEventListener('change',()=>sync(need,scope)));sync(scope,need);
+
 document.querySelectorAll('.pain').forEach(b=>b.addEventListener('click',()=>{
  const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);
- if(o)document.getElementsByName('scope')[b.dataset.scope].checked=true;
+ if(o){scope[b.dataset.scope].checked=true;sync(scope,need)}
 }));
 
 const links=[...document.querySelectorAll('.toc a')];
@@ -47,6 +58,18 @@ const seal=()=>{
  t.textContent=ring;t.parentElement.setAttribute('font-size',Math.max(12,Math.min(21,505/ring.length/.72)));
  $('seal').querySelector('.dt').textContent=date;$('seal').classList.add('on');
 };
+const isName=s=>(s.match(/\p{L}/gu)||[]).length>1;
+/* 90 123 45 67, 998901234567 yoki +998... bir xil ko'rinishga keladi; chet el raqami + bilan yoziladi */
+const phoneOf=s=>{
+ let d=s.replace(/\D/g,'');const plus=/^\s*(\+|00)/.test(s);if(/^\s*00/.test(s))d=d.slice(2);
+ if(/(\d)\1{6}/.test(d))return'';
+ if(d.length===9&&!plus&&d[0]!=='0')d='998'+d;
+ if(d.startsWith('998'))return d.length===12&&d[3]!=='0'?d.replace(/(\d{3})(\d\d)(\d{3})(\d\d)(\d\d)/,'+$1 $2 $3 $4 $5'):'';
+ return plus&&d.length>9&&d.length<16?'+'+d:'';
+};
+$('fn').addEventListener('input',()=>{if(isName($('fn').value))err('errN',$('fn'),'')});
+$('fp').addEventListener('input',()=>{if(phoneOf($('fp').value))err('errP',$('fp'),'')});
+$('fp').addEventListener('blur',()=>{const v=phoneOf($('fp').value);if(v)$('fp').value=v});
 let text='';
 const thanks=t=>{$('press').hidden=true;$('press').nextElementSibling.style.display='none';$('doneH').textContent=M.thanksH;$('doneP').textContent=t};
 /* Bitta kichik so'rov, faqat muhr bosilganda. Yetib bormasa, Telegram orqali yuborish chiqadi. */
@@ -56,17 +79,19 @@ const deliver=async(name,phone)=>{
  const pains=pick('.pain',M.uz.pains,e=>e.getAttribute('aria-expanded')==='true');if(pains.length)lines.push('Muammo: '+pains.join('; '));
  M.uz.factors.forEach(([h,o],i)=>{const v=pick(`[name=f${i}]`,o,e=>e.checked);if(v.length)lines.push(`${h}: ${v[0]}`)});
  lines.push('Til: '+root.lang.toUpperCase());
- try{const r=await fetch(M.api,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify({name,phone,company,interest:pick('[name=scope]',M.uz.scope,e=>e.checked).join(', '),message:lines.join('\n'),page:location.pathname})});return r.ok}catch{return false}
+ try{const r=await fetch(M.api,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify({name,phone,company,interest:pick('[name=need]',M.uz.scope,e=>e.checked).join(', '),message:lines.join('\n'),page:location.pathname})});return r.ok}catch{return false}
 };
 let busy=false;
 $('sign').addEventListener('submit',e=>{
  e.preventDefault();if(busy)return;
- const n=$('fn'),p=$('fp'),okN=n.value.trim().length>1,okP=p.value.replace(/\D/g,'').length>=9;
- n.setAttribute('aria-invalid',!okN);p.setAttribute('aria-invalid',!okP);
- $('err').textContent=!okN?M.errName:!okP?M.errPhone:'';
- if(!okN)return n.focus();if(!okP)return p.focus();
+ const n=$('fn'),p=$('fp'),okS=chosen().length>0,okN=isName(n.value),okP=!!phoneOf(p.value);
+ /* hamma kamchilik birdan ko'rsatiladi, mijoz qayta-qayta bosmaydi */
+ $('errS').textContent=okS?'':M.errNeed;$('need').classList.toggle('bad',!okS);
+ err('errN',n,okN?'':M.errName);err('errP',p,okP?'':M.errPhone);
+ if(!okS||!okN||!okP)return (!okS?need[0]:!okN?n:p).focus();
+ p.value=phoneOf(p.value);
  const m=M.msg,out=[m.head,'',`${m.company}: ${company||'-'}`,`${m.name}: ${n.value.trim()}`,`${m.phone}: ${p.value.trim()}`];
- const sc=[...document.querySelectorAll('[name=scope]:checked')].map(i=>i.value),pn=[...document.querySelectorAll('.pain[aria-expanded=true] .q')].map(i=>i.textContent);
+ const sc=chosen().map(i=>i.value),pn=[...document.querySelectorAll('.pain[aria-expanded=true] .q')].map(i=>i.textContent);
  if(pn.length)out.push(`${m.pain}: ${pn.join('; ')}`);
  if(sc.length)out.push(`${m.scope}: ${sc.join(', ')}`);
  M.factors.forEach((f,i)=>{const c=document.querySelector(`[name=f${i}]:checked`);if(c)out.push(`${f}: ${c.value}`)});
