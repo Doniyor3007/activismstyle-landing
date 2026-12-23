@@ -106,7 +106,7 @@
   function quick() {
     const box = document.createElement('div');
     box.className = 'asc-acts';
-    T.quick.forEach(q => {
+    T.quick.filter((q, i) => D.offer || i !== 3).forEach(q => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = q;
       b.addEventListener('click', () => { box.remove(); ask(q); });
@@ -121,6 +121,7 @@
   }
   function local(text) {
     const intent = detect(text);
+    if (intent === 'offer' && !D.offer) return { text: T.a_services, acts: ['consult', 'tg'] };
     return { text: intent === 'fallback' ? T.fallback : T['a_' + intent], acts: ACTS[intent] || [] };
   }
   async function remote(text) {

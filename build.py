@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 LANGS = {"uz": ("/", "UZ"), "ru": ("/ru/", "RU"), "en": ("/en/", "EN")}
+# Tijorat taklifi (/taklif/) PR birlashtirilgach True qilinadi.
+OFFER_LIVE = False
 OFFER = {"uz": "/taklif/", "ru": "/ru/taklif/", "en": "/en/taklif/"}
 
 
@@ -54,12 +56,14 @@ def render(tpl, lang, data, icons, style):
     remember = ("<script>try{var l=localStorage.getItem('as-lang');"
                 "if((l==='ru'||l==='en')&&!/activismstyle\\.uz|localhost/.test(document.referrer))"
                 "location.replace('/'+l+'/'+location.hash)}catch(e){}</script>") if lang == "uz" else ""
-    extra = {"remember": remember, "lang": lang, "path": path, "home": path, "lang_short": short, "offer_href": OFFER[lang]}
-    client = {"form": data["form"], "chat": data["chat"], "lang": lang, "offer": OFFER[lang]}
+    extra = {"offer_hidden": "" if OFFER_LIVE else " hidden", "offer_script": '<script src="/taklif/blok.js" defer></script>' if OFFER_LIVE else "", "remember": remember, "lang": lang, "path": path, "home": path, "lang_short": short, "offer_href": OFFER[lang]}
+    client = {"form": data["form"], "chat": data["chat"], "lang": lang, "offer": OFFER[lang] if OFFER_LIVE else None}
     used, missing = set(), []
 
     def sub(m):
         raw = m.group(1)
+        if raw[1:] in extra:
+            return extra[raw[1:]]
         if raw == "@remember":
             return remember
         if raw == "@style":
