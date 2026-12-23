@@ -37,15 +37,14 @@ show();
 /* bosh sahifadagi blokdan kelganda jild o'zi ochiladi */
 if(location.hash==='#och')setTimeout(openFolder,calm?0:900);
 
-/* Xizmat ikki joyda tanlanadi: ro'yxatda va muhr yonida. Ikkalasi doim bir xil. */
+/* Xizmat ikki joyda tanlanadi: ro'yxatda va muhr yonida. Ikkalasi doim bir xil. Faqat mijoz o'zi belgilaydi. */
 const scope=[...document.getElementsByName('scope')],need=[...document.getElementsByName('need')];
 const chosen=()=>need.filter(i=>i.checked);
 const sync=(from,to)=>{from.forEach((c,i)=>{if(to[i])to[i].checked=c.checked});if(chosen().length){$('errS').textContent='';$('need').classList.remove('bad')}};
 scope.forEach(c=>c.addEventListener('change',()=>sync(scope,need)));need.forEach(c=>c.addEventListener('change',()=>sync(need,scope)));sync(scope,need);
 
 document.querySelectorAll('.pain').forEach(b=>b.addEventListener('click',()=>{
- const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);
- if(o){scope[b.dataset.scope].checked=true;sync(scope,need)}
+ b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');
 }));
 
 const links=[...document.querySelectorAll('.toc a')];

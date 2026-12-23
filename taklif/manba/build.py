@@ -26,10 +26,10 @@ def page(lang):
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{v["path"]}">' for l, v in T.items())
     ids = ['muammo', 'xizmat', 'narx', 'boshlash']
     nav = ''.join(f'<a href="#{i}">{e(n)}</a>' for i, n in zip(ids, t['nav']))
-    pains = ''.join(f'<li><button type="button" class="pain" aria-expanded="false" aria-controls="y{i}" data-scope="{s}"><span class="q">{e(q)}</span><span class="pm" aria-hidden="true"></span></button><div class="sol" id="y{i}"><p>{e(a)}</p></div></li>' for i, (q, a, s) in enumerate(t['pains']))
-    scope = ''.join(f'<label class="row"><input type="checkbox" name="scope" value="{e(h)}"><span class="box" aria-hidden="true"></span><span><b>{e(h)}</b><small>{e(d)}</small></span></label>' for h, d in t['scope'])
-    need = ''.join(f'<label><input type="checkbox" name="need" value="{e(h)}"><span>{e(h)}</span></label>' for h in [s[0] for s in t['scope']] + [t['unsure']])
-    fac = ''.join(f'<fieldset><legend>{e(h)}</legend><div class="chips">' + ''.join(f'<label><input type="radio" name="f{i}" value="{e(o)}"><span>{e(o)}</span></label>' for o in os) + '</div></fieldset>' for i, (h, os) in enumerate(t['factors']))
+    pains = ''.join(f'<li><button type="button" class="pain" aria-expanded="false" aria-controls="y{i}"><span class="q">{e(q)}</span><span class="pm" aria-hidden="true"></span></button><div class="sol" id="y{i}"><p>{e(a)}</p></div></li>' for i, (q, a, s) in enumerate(t['pains']))
+    scope = ''.join(f'<label class="row"><input type="checkbox" autocomplete="off" name="scope" value="{e(h)}"><span class="box" aria-hidden="true"></span><span><b>{e(h)}</b><small>{e(d)}</small></span></label>' for h, d in t['scope'])
+    need = ''.join(f'<label><input type="checkbox" autocomplete="off" name="need" value="{e(h)}"><span>{e(h)}</span></label>' for h in [s[0] for s in t['scope']] + [t['unsure']])
+    fac = ''.join(f'<fieldset><legend>{e(h)}</legend><div class="chips">' + ''.join(f'<label><input type="radio" autocomplete="off" name="f{i}" value="{e(o)}"><span>{e(o)}</span></label>' for o in os) + '</div></fieldset>' for i, (h, os) in enumerate(t['factors']))
     steps = ''.join(f'<li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t['steps'])
     tel = ''.join(f'<a href="tel:{a}">{b}</a>' for a, b in PHONES)
     js = {k: t[k] for k in ('for', 'forEmpty', 'plate', 'coverHk', 'errName', 'errPhone', 'errCompany', 'errNeed', 'copied', 'copyFail', 'nudge2', 'gotP', 'thanksH', 'thanksP', 'msg')}
