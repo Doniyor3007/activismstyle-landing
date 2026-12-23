@@ -9,6 +9,8 @@ ROOT = SRC.parent.parent
 T = json.loads((SRC / 'matn.json').read_text('utf-8'))
 SITE = 'https://activismstyle.uz'
 FACT = 'https://buxgalter.uz/ru/publish/doc/text198988_kogda_mogut_oshtrafovat_pri_nesvoevremennom_predstavlenii_nalogovoy_otchetnosti'
+# Ariza boradigan manzil. Bo'sh bo'lsa, mijoz xabarni Telegramda o'zi yuboradi (zaxira usul).
+LEAD_API = ''
 PHONES = [('+998997051092', '+998 99 705 10 92'), ('+998973018455', '+998 97 301 84 55')]
 keys = {l: set(t) for l, t in T.items()}
 assert len({frozenset(k) for k in keys.values()}) == 1, 'matn.json: tillarda kalitlar bir xil emas'
@@ -28,8 +30,10 @@ def page(lang):
     fac = ''.join(f'<fieldset><legend>{e(h)}</legend><div class="chips">' + ''.join(f'<label><input type="radio" name="f{i}" value="{e(o)}"><span>{e(o)}</span></label>' for o in os) + '</div></fieldset>' for i, (h, os) in enumerate(t['factors']))
     steps = ''.join(f'<li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t['steps'])
     tel = ''.join(f'<a href="tel:{a}">{b}</a>' for a, b in PHONES)
-    js = {k: t[k] for k in ('for', 'forEmpty', 'plate', 'coverHk', 'errName', 'errPhone', 'copied', 'copyFail', 'nudge2', 'thanksH', 'thanksP', 'msg')}
+    js = {k: t[k] for k in ('for', 'forEmpty', 'plate', 'coverHk', 'errName', 'errPhone', 'copied', 'copyFail', 'nudge2', 'gotP', 'thanksH', 'thanksP', 'msg')}
     js['factors'] = [f[0] for f in t['factors']]
+    js['api'] = LEAD_API
+    js['uz'] = {'pains': [p[0] for p in T['uz']['pains']], 'scope': [s[0] for s in T['uz']['scope']], 'factors': T['uz']['factors']}
     data = json.dumps(js, ensure_ascii=False).replace('<', '\\u003c')
     return f'''<!DOCTYPE html>
 <!-- Bu fayl taklif/manba/build.py bilan yasalgan. Matnni taklif/manba/matn.json da o'zgartiring. -->

@@ -48,8 +48,19 @@ const seal=()=>{
  $('seal').querySelector('.dt').textContent=date;$('seal').classList.add('on');
 };
 let text='';
+const thanks=t=>{$('press').hidden=true;$('press').nextElementSibling.style.display='none';$('doneH').textContent=M.thanksH;$('doneP').textContent=t};
+/* Bitta kichik so'rov, faqat muhr bosilganda. Yetib bormasa, Telegram orqali yuborish chiqadi. */
+const deliver=async(name,phone)=>{
+ if(!M.api)return false;
+ const on=s=>[...document.querySelectorAll(s)],pick=(s,list,f)=>on(s).flatMap((e,i)=>f(e)?[list[i]]:[]),lines=[];
+ const pains=pick('.pain',M.uz.pains,e=>e.getAttribute('aria-expanded')==='true');if(pains.length)lines.push('Muammo: '+pains.join('; '));
+ M.uz.factors.forEach(([h,o],i)=>{const v=pick(`[name=f${i}]`,o,e=>e.checked);if(v.length)lines.push(`${h}: ${v[0]}`)});
+ lines.push('Til: '+root.lang.toUpperCase());
+ try{const r=await fetch(M.api,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify({name,phone,company,interest:pick('[name=scope]',M.uz.scope,e=>e.checked).join(', '),message:lines.join('\n'),page:location.pathname})});return r.ok}catch{return false}
+};
+let busy=false;
 $('sign').addEventListener('submit',e=>{
- e.preventDefault();
+ e.preventDefault();if(busy)return;
  const n=$('fn'),p=$('fp'),okN=n.value.trim().length>1,okP=p.value.replace(/\D/g,'').length>=9;
  n.setAttribute('aria-invalid',!okN);p.setAttribute('aria-invalid',!okP);
  $('err').textContent=!okN?M.errName:!okP?M.errPhone:'';
@@ -61,8 +72,9 @@ $('sign').addEventListener('submit',e=>{
  M.factors.forEach((f,i)=>{const c=document.querySelector(`[name=f${i}]:checked`);if(c)out.push(`${f}: ${c.value}`)});
  text=out.join('\n');
  $('tg').href='https://t.me/activism_trading?text='+encodeURIComponent(text);
+ busy=true;const sent=deliver(n.value.trim(),p.value.trim());
  seal();document.querySelector('.paper').classList.add('hit');
- setTimeout(()=>{$('sign').style.display='none';$('done').hidden=false;$('doneH').focus({preventScroll:true})},calm?0:650);
+ Promise.all([sent,new Promise(r=>setTimeout(r,calm?0:650))]).then(([ok])=>{if(ok)thanks(M.gotP);$('sign').style.display='none';$('done').hidden=false;$('doneH').focus({preventScroll:true})});
 });
 /* Qorbobocha faqat qishki bayramda: 1-dekabrdan 14-yanvargacha */
 const now=new Date();if(!(now.getMonth()===11||now.getMonth()===0&&now.getDate()<15))$('press').classList.add('noqish');
@@ -71,7 +83,7 @@ let opened=false;
 $('tg').addEventListener('click',()=>{opened=true});
 const back=()=>{if(!opened||document.hidden)return;$('bubble').textContent=M.nudge2;$('sent').hidden=false};
 document.addEventListener('visibilitychange',back);addEventListener('focus',back);
-$('sent').addEventListener('click',()=>{opened=false;$('press').hidden=true;$('press').nextElementSibling.style.display='none';$('doneH').textContent=M.thanksH;$('doneP').textContent=M.thanksP;$('doneH').focus({preventScroll:true})});
+$('sent').addEventListener('click',()=>{opened=false;thanks(M.thanksP);$('doneH').focus({preventScroll:true})});
 $('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);b.textContent=M.copied}catch{b.textContent=M.copyFail}});
 $('print').addEventListener('click',()=>print());
 }
