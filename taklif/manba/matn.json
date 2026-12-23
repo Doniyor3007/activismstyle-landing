@@ -37,9 +37,9 @@
   "signH": "Boshlaymizmi?", "signP": "Muhr bosing, biz siz bilan bog'lanamiz.",
   "fName": "Ismingiz", "fPhone": "Telefon", "stamp": "Muhr bosish",
   "legal": "Bu shartnoma emas, faqat suhbatga rozilik.",
-  "errName": "Ismingizni yozing.", "errPhone": "Telefon raqamini to'liq yozing.",
+  "errName": "Ismingizni yozing.", "errPhone": "Raqamni to'liq yozing, masalan: +998 90 123 45 67.", "errCompany": "Korxona nomini yozish majburiy.", "needH": "Sizga nima kerak?", "needP": "Kamida bittasini tanlang.", "unsure": "Hali bilmayman, maslahat kerak", "errNeed": "Suhbatga tayyorlanishimiz uchun kamida bittasini tanlang.",
   "doneH": "Muhr bosildi", "doneP": "Xabar tayyor. Telegram ochilgach, «Yuborish» tugmasini bosing.",
-  "tg": "Telegram orqali yuborish", "nudge": "Shu tugmani bosing!", "nudge2": "Telegramda ham «Yuborish»ni bosdingizmi?", "sent": "Ha, yubordim", "thanksH": "Rahmat!", "thanksP": "Tez orada siz bilan bog'lanamiz.", "copy": "Matndan nusxa olish", "copied": "Nusxa olindi", "copyFail": "Nusxa olinmadi", "call": "Yoki qo'ng'iroq qiling", "print": "PDF qilib saqlash",
+  "tg": "Telegram orqali yuborish", "nudge": "Shu tugmani bosing!", "nudge2": "Telegramda ham «Yuborish»ni bosdingizmi?", "sent": "Ha, yubordim", "thanksH": "Rahmat!", "thanksP": "Tez orada siz bilan bog'lanamiz.", "gotP": "Ma'lumotingiz bizga yetib keldi. Tez orada bog'lanamiz.", "copy": "Matndan nusxa olish", "copied": "Nusxa olindi", "copyFail": "Nusxa olinmadi", "call": "Yoki qo'ng'iroq qiling", "print": "PDF qilib saqlash",
   "msg": {"head": "Tijoriy taklif bo'yicha ariza", "company": "Korxona", "name": "Ism", "phone": "Telefon", "scope": "Xizmatlar", "pain": "Muammo"},
   "blokH": "Bu jildga korxonangiz nomini yozing", "blokP": "Ichida sizga nimani taklif qilishimiz va narx nimaga bog'liqligi bor.", "blokBtn": "Taklifni ochish"
  },
@@ -81,9 +81,9 @@
   "signH": "Начнём?", "signP": "Поставьте печать, и мы с вами свяжемся.",
   "fName": "Ваше имя", "fPhone": "Телефон", "stamp": "Поставить печать",
   "legal": "Это не договор, а только согласие на разговор.",
-  "errName": "Укажите ваше имя.", "errPhone": "Укажите номер телефона полностью.",
+  "errName": "Укажите ваше имя.", "errPhone": "Укажите номер полностью, например: +998 90 123 45 67.", "errCompany": "Укажите название компании, это обязательно.", "needH": "Что вам нужно?", "needP": "Выберите хотя бы один вариант.", "unsure": "Пока не знаю, нужна консультация", "errNeed": "Чтобы мы подготовились к разговору, выберите хотя бы один вариант.",
   "doneH": "Печать поставлена", "doneP": "Сообщение готово. Когда откроется Telegram, нажмите «Отправить».",
-  "tg": "Отправить в Telegram", "nudge": "Нажмите эту кнопку!", "nudge2": "А в Telegram вы нажали «Отправить»?", "sent": "Да, отправлено", "thanksH": "Спасибо!", "thanksP": "Скоро мы с вами свяжемся.", "copy": "Скопировать текст", "copied": "Скопировано", "copyFail": "Не удалось скопировать", "call": "Или позвоните", "print": "Сохранить в PDF",
+  "tg": "Отправить в Telegram", "nudge": "Нажмите эту кнопку!", "nudge2": "А в Telegram вы нажали «Отправить»?", "sent": "Да, отправлено", "thanksH": "Спасибо!", "thanksP": "Скоро мы с вами свяжемся.", "gotP": "Мы получили ваши данные и скоро свяжемся с вами.", "copy": "Скопировать текст", "copied": "Скопировано", "copyFail": "Не удалось скопировать", "call": "Или позвоните", "print": "Сохранить в PDF",
   "msg": {"head": "Заявка по коммерческому предложению", "company": "Компания", "name": "Имя", "phone": "Телефон", "scope": "Услуги", "pain": "Проблема"},
   "blokH": "Впишите название своей компании", "blokP": "Внутри то, что мы можем вам предложить, и от чего зависит цена.", "blokBtn": "Открыть предложение"
  },
@@ -125,9 +125,9 @@
   "signH": "Shall we start?", "signP": "Stamp the page and we will contact you.",
   "fName": "Your name", "fPhone": "Phone", "stamp": "Stamp it",
   "legal": "This is not a contract, only your consent to a conversation.",
-  "errName": "Enter your name.", "errPhone": "Enter your full phone number.",
+  "errName": "Enter your name.", "errPhone": "Enter the full number, for example: +998 90 123 45 67.", "errCompany": "Company name is required.", "needH": "What do you need?", "needP": "Choose at least one.", "unsure": "Not sure yet, I need advice", "errNeed": "Choose at least one so we can prepare for the conversation.",
   "doneH": "Stamped", "doneP": "Your message is ready. When Telegram opens, press Send.",
-  "tg": "Send on Telegram", "nudge": "Press this button!", "nudge2": "Did you press Send in Telegram too?", "sent": "Yes, it's sent", "thanksH": "Thank you!", "thanksP": "We will contact you soon.", "copy": "Copy the text", "copied": "Copied", "copyFail": "Couldn't copy", "call": "Or call us", "print": "Save as PDF",
+  "tg": "Send on Telegram", "nudge": "Press this button!", "nudge2": "Did you press Send in Telegram too?", "sent": "Yes, it's sent", "thanksH": "Thank you!", "thanksP": "We will contact you soon.", "gotP": "We have received your details and will contact you soon.", "copy": "Copy the text", "copied": "Copied", "copyFail": "Couldn't copy", "call": "Or call us", "print": "Save as PDF",
   "msg": {"head": "Request from the business proposal", "company": "Company", "name": "Name", "phone": "Phone", "scope": "Services", "pain": "Problem"},
   "blokH": "Put your company's name on this folder", "blokP": "Inside: what we can offer you, and what the price depends on.", "blokBtn": "Open the proposal"
  }
