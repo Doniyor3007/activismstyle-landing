@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 LANGS = {"uz": ("/", "UZ"), "ru": ("/ru/", "RU"), "en": ("/en/", "EN")}
 # Tijorat taklifi (/taklif/) PR birlashtirilgach True qilinadi.
-OFFER_LIVE = False
+OFFER_LIVE = True
 OFFER = {"uz": "/taklif/", "ru": "/ru/taklif/", "en": "/en/taklif/"}
 
 
