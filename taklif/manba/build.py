@@ -8,6 +8,7 @@ SRC = Path(__file__).parent
 ROOT = SRC.parent.parent
 T = json.loads((SRC / 'matn.json').read_text('utf-8'))
 SITE = 'https://activismstyle.uz'
+LAW = 'https://lex.uz/ru/docs/7944527'  # O'RQ-1108, 25.12.2025: MJtK 175-modda, kichik korxona 3 BHM
 FACT = 'https://buxgalter.uz/ru/publish/doc/text198988_kogda_mogut_oshtrafovat_pri_nesvoevremennom_predstavlenii_nalogovoy_otchetnosti'
 # Ariza boradigan manzil. Bo'sh bo'lsa, mijoz xabarni Telegramda o'zi yuboradi (zaxira usul).
 LEAD_API = ''
@@ -95,7 +96,7 @@ def page(lang):
    <div class="fact">
     <p class="num">{x('factNum')}</p>
     <div><h3>{x('factH')}</h3><p>{x('factP')}</p></div>
-    <p class="small">{x('factN')} <a href="{FACT}" target="_blank" rel="noopener">{x('src')}: buxgalter.uz</a></p>
+    <p class="small">{x('factN')} <a href="{FACT}" target="_blank" rel="noopener">{x('src')}: buxgalter.uz</a>, <a href="{LAW}" target="_blank" rel="noopener">lex.uz</a></p>
    </div>
   </section>
 
