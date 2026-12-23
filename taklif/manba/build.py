@@ -11,7 +11,7 @@ SITE = 'https://activismstyle.uz'
 LAW = 'https://lex.uz/ru/docs/7944527'  # O'RQ-1108, 25.12.2025: MJtK 175-modda, kichik korxona 3 BHM
 FACT = 'https://buxgalter.uz/ru/publish/doc/text198988_kogda_mogut_oshtrafovat_pri_nesvoevremennom_predstavlenii_nalogovoy_otchetnosti'
 # Ariza boradigan manzil. Bo'sh bo'lsa, mijoz xabarni Telegramda o'zi yuboradi (zaxira usul).
-LEAD_API = ''
+LEAD_API = 'https://activismstyle-bot.doniyorsodiqov555.workers.dev/lead'
 PHONES = [('+998997051092', '+998 99 705 10 92'), ('+998973018455', '+998 97 301 84 55')]
 keys = {l: set(t) for l, t in T.items()}
 assert len({frozenset(k) for k in keys.values()}) == 1, 'matn.json: tillarda kalitlar bir xil emas'
