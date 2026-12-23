@@ -1,0 +1,8 @@
+{
+  // Cloudflare Worker sozlamasi. BOT_TOKEN va CHAT_ID shu yerga yozilmaydi: Settings > Variables and Secrets (turi: Secret)
+  "name": "activismstyle-bot",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
