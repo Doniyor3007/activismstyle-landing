@@ -32,6 +32,7 @@ function tooMany(ip, now = Date.now()) {
 }
 
 async function lead(req, env, origin) {
+  if (!env.BOT_TOKEN || !env.CHAT_ID) return json({ error: 'config' }, 503, origin);
   if (tooMany(req.headers.get('CF-Connecting-IP') || '')) return json({ error: 'limit' }, 429, origin);
   const raw = await req.text();
   if (raw.length > 8000) return json({ error: 'size' }, 413, origin);
@@ -85,8 +86,11 @@ export default {
     if (url.pathname === '/tg' && req.method === 'POST') return update(req, env);
     /* Bir marta brauzerda ochiladi: tugmalar va /id ishlashi uchun botni shu manzilga ulaydi */
     if (url.pathname === '/setup') {
+      const say = t => new Response(t, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      if (!env.BOT_TOKEN) return say("BOT_TOKEN hali kiritilmagan. Settings > Variables and Secrets bo'limiga qo'shing, keyin shu sahifani yangilang.");
       const r = await tg(env, 'setWebhook', { url: `${url.origin}/tg`, secret_token: await secretOf(env.BOT_TOKEN), allowed_updates: ['message', 'callback_query'] });
-      return new Response(r.ok ? 'Bot ulandi' : `Ulanmadi: ${r.description}`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      if (!r.ok) return say(`Ulanmadi: ${r.description}`);
+      return say(env.CHAT_ID ? 'Bot ulandi, guruh ham kiritilgan. Hammasi tayyor.' : "Bot ulandi. Endi guruhga /id deb yozing va bot bergan raqamni CHAT_ID nomi bilan qo'shing.");
     }
     return new Response(null, { status: 404 });
   },
